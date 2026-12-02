@@ -84,9 +84,17 @@ make_test(title = "result() - on a canceled and interrupted future", tags = c("f
   r <- tryCatch(result(f), error = identity)
   print(class(r))
 
-  ## Either the future finished or an interrupt error is signaled;
+  ## Either the future finished or a FutureCanceledError is signaled
+  ## (preserving state == "canceled", not overwriting with "interrupted");
   ## never the future object itself
-  stopifnot(inherits(r, "FutureResult") || inherits(r, "FutureInterruptError"))
+  if (inherits(r, "FutureResult")) {
+    stopifnot(f[["state"]] == "finished")
+  } else {
+    stopifnot(
+      inherits(r, "FutureCanceledError"),
+      f[["state"]] == "canceled"
+    )
+  }
 })
 
 

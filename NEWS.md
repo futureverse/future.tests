@@ -2,6 +2,11 @@
 
 ## Test Updates
 
+ * Tighten the `result()`-on-canceled-future regression test to assert
+   that a `FutureCanceledError` (not just `FutureInterruptError`) is
+   signaled and that `f[["state"]] == "canceled"` is preserved when the
+   future was canceled before finishing.
+
  * Add tests asserting that misuse of the RNG, the global environment,
    connections, and graphics devices in a future is relayed as a
    `RngFutureWarning`, `GlobalEnvMisuseFutureWarning`,
