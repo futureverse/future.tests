@@ -7,91 +7,114 @@
 - Max number of workers     : 2
 - Timeout                   : 30 seconds
 
-[36m──[39m [36mRunning 80 test sets with plan(future.callr::callr)[39m [36m─────────────────────────[39m
+[36m──[39m [36mRunning 101 test sets with plan(future.callr::callr)[39m [36m────────────────────────[39m
 ℹ Backend package: future.callr 1.0.2.9000
-[32m✔[39m  1. cancel() - containers (list, listenv, environment) [90m(1 test)[39m [36m(22ms)[39m
-[32m✔[39m  2. future() - conditions [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m  3. %<-% - conditions [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m  4. future() - muffle conditions [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m  5. Argument '...' [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m  6. Argument '...' from parent function [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m  7. Argument '...' - non existing [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m  8. Argument '...' - exception [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m  9. %<-% - local evaluation [90m(2 tests)[39m [36m(4.3s)[39m
-[32m✔[39m 10. %<-% - local evaluation & global variable [90m(2 tests)[39m [36m(4.3s)[39m
-[32m✔[39m 11. %<-% - errors [90m(2 tests)[39m [36m(4.2s)[39m
-[32m✔[39m 12. %<-% - errors and listenv [90m(2 tests)[39m [36m(10.8s)[39m
-[32m✔[39m 13. %<-% & %->% [90m(2 tests)[39m [36m(8.5s)[39m
-[32m✔[39m 14. %<-% - nested [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 15. future() - label [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m 16. futureOf(), futures(), and infix operators [90m(1 test)[39m [36m(10.6s)[39m
-[32m✔[39m 17. futureAssign() - lazy evaluation [90m(2 tests)[39m [36m(4.2s)[39m
-[32m✔[39m 18. futureAssign() - potential task name clashes [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m 19. futureAssign() - global variables with and without lazy evaluation [90m(2 tests)[39m [36m(8.5s)[39m
-[32m✔[39m 20. futureAssign() - lazy evaluation via disposable option [90m(2 tests)[39m [36m(4.4s)[39m
-[32m✔[39m 21. FutureBackend - print() and listFutures() [90m(1 test)[39m [36m(2.7s)[39m
-[32m✔[39m 22. FutureBackend - maxSizeOfObjects rejects oversized globals [90m(1 test)[39m [36m(42ms)[39m
-[32m✔[39m 23. futureCall() [90m(4 tests)[39m [36m(8.4s)[39m
-[32m✔[39m 24. futureCall() - globals = list(a = 3) [90m(2 tests)[39m [36m(4.4s)[39m
-[32m✔[39m 25. futureCall() - globals = "a" [90m(2 tests)[39m [36m(4.4s)[39m
-[32m✔[39m 26. futureCall() - language objects in 'args' are passed as-is [90m(2 tests)[39m [36m(4.5s)[39m
-[32m✔[39m 27. future() - rm() a global variable [90m(2 tests)[39m [36m(4.6s)[39m
-[32m✔[39m 28. future() - non-exported package objects [90m(1 test)[39m [36m(2.5s)[39m
-[32m✔[39m 29. future() - NSE '...' [90m(1 test)[39m [36m(4.7s)[39m
-[32m✔[39m 30. future() - globals specified as character vector with attributes 'add' and 'ignore' [90m(1 test)[39m [36m(4.3s)[39m
-[32m✔[39m 31. future() - unused variables are not exported as globals [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m 32. future() - global '...' together with global '...future.FUN' [90m(1 test)[39m [36m(8.6s)[39m
-[32m✔[39m 33. future() - global variables with and without lazy evaluation [90m(2 tests)[39m [36m(4.3s)[39m
-[32m✔[39m 34. resolved() on lazy futures [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m 35. demo("mandelbrot", package = "future") [90m(1 test)[39m [36m(5.1s)[39m
-[32m✔[39m 36. nbrOfWorkers() [90m(1 test)[39m [36m(1ms)[39m
-[32m✔[39m 37. nbrOfFreeWorkers() [90m(1 test)[39m [36m(5.1s)[39m
-[32m✔[39m 38. future() - preserve R options (data.table) [90m(1 test)[39m [36m(5.1s)[39m
-[32m✔[39m 39. future() - 'data.table' inject [90m(1 test)[39m [36m(2.7s)[39m
-[32m✔[39m 40. future() - can load 'ff' package [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m 41. future() - can attach 'ff' package [90m(1 test)[39m [36m(2.1s)[39m
-[32m✔[39m 42. future() - preserve R options (ff) [90m(1 test)[39m [36m(19.6s)[39m
-[32m✔[39m 43. plan() [90m(1 test)[39m [36m(5ms)[39m
-[32m✔[39m 44. plan() - workers=<numeric> [90m(1 test)[39m [36m(4.3s)[39m
-[32m✔[39m 45. plan() - workers=<function> [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 46. plan() - workers=<invalid> [90m(1 test)[39m [36m(10ms)[39m
-[32m✔[39m 47. plan() - interrupts = NA/FALSE/TRUE [90m(1 test)[39m [36m(12ms)[39m
-[32m✔[39m 48. future(..., packages = 'missing-package') - signals an error [90m(1 test)[39m [36m(4.7s)[39m
-[32m✔[39m 49. value(<listenv>, idxs) [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 50. value(<list>, reduce = structure('+', init = 42)) [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 51. reset() - finished, failed, and canceled futures [90m(1 test)[39m [36m(11.6s)[39m
-[32m✔[39m 52. reset() - running future signals an error [90m(1 test)[39m [36m(5.4s)[39m
-[32m✔[39m 53. resolve() [90m(8 tests)[39m [36m(22.2s)[39m
-[32m✔[39m 54. resolve() - run-time exception [90m(8 tests)[39m [36m(18.2s)[39m
-[32m✔[39m 55. resolve(<list of futures and values>) [90m(2 tests)[39m [36m(5s)[39m
-[32m✔[39m 56. resolve(<list of futures>) [90m(2 tests)[39m [36m(5.2s)[39m
-[32m✔[39m 57. resolve(<named matrix list of futures and values>) - time ordering [90m(1 test)[39m [36m(3s)[39m
-[32m✔[39m 58. resolve(<environment/listenv>, idxs) - only resolves selected elements [90m(1 test)[39m [36m(9.4s)[39m
-[32m✔[39m 59. resolved() - assert non-blocking while launching lazy futures [90m(1 test)[39m [36m(8.7s)[39m
-[32m✔[39m 60. Random Number Generation (RNG) - seeds and preserving RNGkind [90m(1 test)[39m [36m(62ms)[39m
-[32m✔[39m 61. Random Number Generation (RNG) - seed = TRUE and seed = <integer> [90m(2 tests)[39m [36m(14.2s)[39m
-[32m✔[39m 62. Random Number Generation (RNG) - future [90m(2 tests)[39m [36m(13.9s)[39m
-[32m✔[39m 63. Random Number Generation (RNG) - %<-% [90m(2 tests)[39m [36m(21.4s)[39m
-[32m✔[39m 64. Orchestration Stability - future() does not update RNG state [90m(1 test)[39m [36m(2.4s)[39m
-[32m✔[39m 65. Orchestration Stability - run() does not update RNG state [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m 66. Orchestration Stability - resolved() does not update RNG state [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 67. Orchestration Stability - result() does not update RNG state [90m(1 test)[39m [36m(2.3s)[39m
-[32m✔[39m 68. Orchestration Stability - value() does not update RNG state [90m(1 test)[39m [36m(2.2s)[39m
-[32m✔[39m 69. future() - standard output [90m(2 tests)[39m [36m(4.4s)[39m
-[32m✔[39m 70. %<-% - standard output [90m(2 tests)[39m [36m(5.1s)[39m
-[32m✔[39m 71. value(<list>) - reduce with 'init' attribute [90m(2 tests)[39m [36m(8.9s)[39m
-[32m✔[39m 72. value(<list>) - arguments 'stdout' and 'signal' [90m(2 tests)[39m [36m(13.1s)[39m
-[32m✔[39m 73. value(<list>) - an error cancels and resolves the remaining futures [90m(2 tests)[39m [36m(6.6s)[39m
-[32m✔[39m 74. value(<list>) - an error does not launch lazy futures [90m(2 tests)[39m [36m(6.2s)[39m
-[32m✔[39m 75. value(<list>) - future resolving to an error object [90m(4 tests)[39m [36m(24s)[39m
-[32m✔[39m 76. value(<list>) - relays standard output and messages of all futures in order [90m(2 tests)[39m [36m(10.1s)[39m
-[32m✔[39m 77. value(..., drop = TRUE) - signals FutureDroppedError on subsequent value() [90m(2 tests)[39m [36m(6.8s)[39m
-[32m✔[39m 78. value(<environment>) [90m(1 test)[39m [36m(4.4s)[39m
-[32m✔[39m 79. value(<list>) - relays standard output and messages in order with non-future elements [90m(1 test)[39m [36m(4.6s)[39m
-[32m✔[39m 80. value() - visibility [90m(1 test)[39m [36m(7.3s)[39m
+[32m✔[39m  1. cancel() [90m(4 tests)[39m [36m(10.9s)[39m
+[32m✔[39m  2. cancel() and value() [90m(4 tests)[39m [36m(10.9s)[39m
+[32m✔[39m  3. cancel() - a future that has already been collected [90m(2 tests)[39m [36m(8.5s)[39m
+[32m✔[39m  4. cancel() - containers (list, listenv, environment) [90m(1 test)[39m [36m(8ms)[39m
+[32m✔[39m  5. future() - conditions [90m(1 test)[39m [36m(2.1s)[39m
+[32m✔[39m  6. %<-% - conditions [90m(1 test)[39m [36m(2.1s)[39m
+[32m✔[39m  7. future() - muffle conditions [90m(1 test)[39m [36m(2.1s)[39m
+[32m✔[39m  8. future() - custom conditions are relayed with their classes [90m(1 test)[39m [36m(2.8s)[39m
+[32m✔[39m  9. future() - errors are relayed with their class and fields [90m(1 test)[39m [36m(10.6s)[39m
+[32m✔[39m 10. future() - argument 'conditions' controls which conditions are relayed [90m(1 test)[39m [36m(7.7s)[39m
+[32m✔[39m 11. Argument '...' [90m(1 test)[39m [36m(2.6s)[39m
+[32m✔[39m 12. Argument '...' from parent function [90m(1 test)[39m [36m(2.6s)[39m
+[32m✔[39m 13. Argument '...' - non existing [90m(1 test)[39m [36m(2.7s)[39m
+[32m✔[39m 14. Argument '...' - exception [90m(1 test)[39m [36m(2.6s)[39m
+[32m✔[39m 15. %<-% - local evaluation [90m(2 tests)[39m [36m(5.1s)[39m
+[32m✔[39m 16. %<-% - local evaluation & global variable [90m(2 tests)[39m [36m(5.1s)[39m
+[32m✔[39m 17. %<-% - errors [90m(2 tests)[39m [36m(5.1s)[39m
+[32m✔[39m 18. %<-% - errors and listenv [90m(2 tests)[39m [36m(13.5s)[39m
+[32m✔[39m 19. %<-% & %->% [90m(2 tests)[39m [36m(10.1s)[39m
+[32m✔[39m 20. %<-% - nested [90m(1 test)[39m [36m(5.1s)[39m
+[32m✔[39m 21. future() - label [90m(1 test)[39m [36m(2.5s)[39m
+[32m✔[39m 22. futureOf(), futures(), and infix operators [90m(1 test)[39m [36m(12.8s)[39m
+[32m✔[39m 23. futureAssign() - lazy evaluation [90m(2 tests)[39m [36m(5.1s)[39m
+[32m✔[39m 24. futureAssign() - potential task name clashes [90m(1 test)[39m [36m(3.3s)[39m
+[32m✔[39m 25. futureAssign() - global variables with and without lazy evaluation [90m(2 tests)[39m [36m(11.6s)[39m
+[32m✔[39m 26. futureAssign() - lazy evaluation via disposable option [90m(2 tests)[39m [36m(5s)[39m
+[32m✔[39m 27. FutureBackend - print() and listFutures() [90m(1 test)[39m [36m(3.1s)[39m
+[32m✔[39m 28. FutureBackend - maxSizeOfObjects rejects oversized globals [90m(1 test)[39m [36m(14ms)[39m
+[32m✔[39m 29. futureCall() [90m(4 tests)[39m [36m(9.8s)[39m
+[32m✔[39m 30. futureCall() - globals = list(a = 3) [90m(2 tests)[39m [36m(5s)[39m
+[32m✔[39m 31. futureCall() - globals = "a" [90m(2 tests)[39m [36m(5.2s)[39m
+[32m✔[39m 32. futureCall() - language objects in 'args' are passed as-is [90m(2 tests)[39m [36m(5.2s)[39m
+[32m✔[39m 33. future() - rm() a global variable [90m(2 tests)[39m [36m(5.2s)[39m
+[32m✔[39m 34. future() - non-exported package objects [90m(1 test)[39m [36m(2.7s)[39m
+[32m✔[39m 35. future() - NSE '...' [90m(1 test)[39m [36m(5.1s)[39m
+[32m✔[39m 36. future() - globals specified as character vector with attributes 'add' and 'ignore' [90m(1 test)[39m [36m(5.1s)[39m
+[32m✔[39m 37. future() - unused variables are not exported as globals [90m(1 test)[39m [36m(2.6s)[39m
+[32m✔[39m 38. future() - global '...' together with global '...future.FUN' [90m(1 test)[39m [36m(10.1s)[39m
+[32m✔[39m 39. future() - global variables with and without lazy evaluation [90m(2 tests)[39m [36m(5.1s)[39m
+[32m✔[39m 40. resolved() on lazy futures [90m(1 test)[39m [36m(2.5s)[39m
+[32m✔[39m 41. demo("mandelbrot", package = "future") [90m(1 test)[39m [36m(7.5s)[39m
+[32m✔[39m 42. future() - RNG misuse is relayed [90m(1 test)[39m [36m(5.3s)[39m
+[32m✔[39m 43. future() - global environment misuse is relayed [90m(1 test)[39m [36m(5s)[39m
+[32m✔[39m 44. future() - connection misuse is relayed [90m(1 test)[39m [36m(5.4s)[39m
+[32m✔[39m 45. future() - graphics device misuse is relayed [90m(1 test)[39m [36m(5.5s)[39m
+[32m✔[39m 46. nbrOfWorkers() [90m(1 test)[39m [36m(1ms)[39m
+[32m✔[39m 47. nbrOfFreeWorkers() [90m(1 test)[39m [36m(5.6s)[39m
+[32m✔[39m 48. future() - preserve R options (data.table) [90m(1 test)[39m [36m(5.3s)[39m
+[32m✔[39m 49. future() - 'data.table' inject [90m(1 test)[39m [36m(2.7s)[39m
+[32m✔[39m 50. future() - can load 'ff' package [90m(1 test)[39m [36m(2.6s)[39m
+[32m✔[39m 51. future() - can attach 'ff' package [90m(1 test)[39m [36m(2.5s)[39m
+[32m✔[39m 52. future() - preserve R options (ff) [90m(1 test)[39m [36m(24.4s)[39m
+[32m✔[39m 53. plan() [90m(1 test)[39m [36m(4ms)[39m
+[32m✔[39m 54. plan() - workers=<numeric> [90m(1 test)[39m [36m(5s)[39m
+[32m✔[39m 55. plan() - workers=<function> [90m(1 test)[39m [36m(5s)[39m
+[32m✔[39m 56. plan() - workers=<invalid> [90m(1 test)[39m [36m(5ms)[39m
+[32m✔[39m 57. plan() - interrupts = NA/FALSE/TRUE [90m(1 test)[39m [36m(9ms)[39m
+[32m✔[39m 58. future(..., packages = 'missing-package') - signals an error [90m(1 test)[39m [36m(5.5s)[39m
+[32m✔[39m 59. future(..., packages = 'missing-package') - backend remains usable afterward [90m(1 test)[39m [36m(7.8s)[39m
+[32m✔[39m 60. value(<listenv>, idxs) [90m(1 test)[39m [36m(5.9s)[39m
+[32m✔[39m 61. value(<list>, reduce = structure('+', init = 42)) [90m(1 test)[39m [36m(6s)[39m
+[32m✔[39m 62. result() - on a canceled and interrupted future [90m(1 test)[39m [36m(451ms)[39m
+[32m✔[39m 63. makeClusterFuture() - errors are signaled as by other clusters [90m(1 test)[39m [36m(6.7s)[39m
+[32m✔[39m 64. reset() - finished, failed, and canceled futures [90m(1 test)[39m [36m(13.5s)[39m
+[32m✔[39m 65. reset() - running future signals an error [90m(1 test)[39m [36m(6.1s)[39m
+[32m✔[39m 66. resolve() [90m(8 tests)[39m [36m(23.6s)[39m
+[32m✔[39m 67. resolve() - run-time exception [90m(8 tests)[39m [36m(20.8s)[39m
+[32m✔[39m 68. resolve(<list of futures and values>) [90m(2 tests)[39m [36m(7.8s)[39m
+[32m✔[39m 69. resolve(<list of futures>) [90m(2 tests)[39m [36m(6.8s)[39m
+[32m✔[39m 70. resolve(<named matrix list of futures and values>) - time ordering [90m(1 test)[39m [36m(3.9s)[39m
+[32m✔[39m 71. resolve(<environment/listenv>, idxs) - only resolves selected elements [90m(1 test)[39m [36m(10.1s)[39m
+[32m✔[39m 72. resolved() - assert non-blocking while launching lazy futures [90m(1 test)[39m [36m(9.8s)[39m
+[32m✔[39m 73. Random Number Generation (RNG) - seeds and preserving RNGkind [90m(1 test)[39m [36m(35ms)[39m
+[32m✔[39m 74. Random Number Generation (RNG) - seed = TRUE and seed = <integer> [90m(2 tests)[39m [36m(14.7s)[39m
+[32m✔[39m 75. Random Number Generation (RNG) - future [90m(2 tests)[39m [36m(20.5s)[39m
+[32m✔[39m 76. Random Number Generation (RNG) - %<-% [90m(2 tests)[39m [36m(25.7s)[39m
+[32m✔[39m 77. Orchestration Stability - future() does not update RNG state [90m(1 test)[39m [36m(3.3s)[39m
+[32m✔[39m 78. Orchestration Stability - run() does not update RNG state [90m(1 test)[39m [36m(3.4s)[39m
+[32m✔[39m 79. Orchestration Stability - resolved() does not update RNG state [90m(1 test)[39m [36m(5.2s)[39m
+[32m✔[39m 80. Orchestration Stability - result() does not update RNG state [90m(1 test)[39m [36m(3.3s)[39m
+[32m✔[39m 81. Orchestration Stability - value() does not update RNG state [90m(1 test)[39m [36m(3.4s)[39m
+[32m✔[39m 82. future() - standard output [90m(2 tests)[39m [36m(5.4s)[39m
+[32m✔[39m 83. %<-% - standard output [90m(2 tests)[39m [36m(6.4s)[39m
+[32m✔[39m 84. value(<list>) - reduce with 'init' attribute [90m(2 tests)[39m [36m(11.7s)[39m
+[32m✔[39m 85. value(<list>) - arguments 'stdout' and 'signal' [90m(2 tests)[39m [36m(15s)[39m
+[32m✔[39m 86. value(<list>) - an error cancels and resolves the remaining futures [90m(2 tests)[39m [36m(7.6s)[39m
+[32m✔[39m 87. value(<list>) - an error does not launch lazy futures [90m(2 tests)[39m [36m(4.9s)[39m
+[32m✔[39m 88. value(<list>) - future resolving to an error object [90m(4 tests)[39m [36m(20.8s)[39m
+[32m✔[39m 89. value(<list>) - relays standard output and messages of all futures in order [90m(2 tests)[39m [36m(8.5s)[39m
+[32m✔[39m 90. value(..., drop = TRUE) - signals FutureDroppedError on subsequent value() [90m(2 tests)[39m [36m(4.9s)[39m
+[32m✔[39m 91. value(<environment>) [90m(1 test)[39m [36m(3.3s)[39m
+[32m✔[39m 92. value(<list>) - relays standard output and messages in order with non-future elements [90m(1 test)[39m [36m(3.9s)[39m
+[32m✔[39m 93. value() - visibility [90m(1 test)[39m [36m(5s)[39m
+[32m✔[39m 94. future() - switching plan while a future is running [90m(1 test)[39m [36m(451ms)[39m
+[32m✔[39m 95. value() - repeated on a canceled and interrupted future [90m(1 test)[39m [36m(442ms)[39m
+[32m✔[39m 96. future() - launching many futures leaves no unused connections [90m(1 test)[39m [36m(16.1s)[39m
+[32m✔[39m 97. resolved() and value() - immediate conditions are not re-signaled [90m(1 test)[39m [36m(5.7s)[39m
+[32m✔[39m 98. makeClusterFuture() - language objects are passed as-is [90m(1 test)[39m [36m(6.6s)[39m
+[32m✔[39m 99. makeClusterFuture() - clusterEvalQ() that only attaches packages [90m(1 test)[39m [36m(8ms)[39m
+[32m✔[39m 100. future() - a worker that terminates signals a FutureError and the backend remains usable [90m(1 test)[39m [36m(9.4s)[39m
+[34m★[39m 101. future() - changes to existing options, environment variables, and working directory do not leak to the next future on the same worker [90m(1 test)[39m [36m(13.5s)[39m
+  [34m★[39m lazy=FALSE, globals=TRUE, stdout=TRUE
+    Backend did not reuse the worker within 4 futures
 
-Number of tests: 80
-Number of test steps: 126
-Duration: 7m 39.9s
-Results: [32m126 ok [32m✔[32m[39m | [34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+Number of tests: 101
+Number of test steps: 154
+Duration: 11m 6.1s
+Results: [32m153 ok [32m✔[32m[39m | [34m1 skip [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
 
