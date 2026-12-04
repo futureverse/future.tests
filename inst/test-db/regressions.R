@@ -90,10 +90,21 @@ make_test(title = "result() - on a canceled and interrupted future", tags = c("f
   if (inherits(r, "FutureResult")) {
     stopifnot(f[["state"]] == "finished")
   } else {
-    stopifnot(
-      inherits(r, "FutureCanceledError"),
-      f[["state"]] == "canceled"
-    )
+    strict <- TRUE
+    if (inherits(f, "MulticoreFuture") && packageVersion("future") <= "1.82.0") strict <- FALSE
+    if (inherits(f, "CallrFuture") && packageVersion("future.callr") <= "1.0.2") strict <- FALSE
+    if (inherits(f, "MiraiFuture") && packageVersion("future.mirai") <= "1.1.0") strict <- FALSE
+    if (inherits(f, "MizuFuture") && packageVersion("future.mizu") <= "0.1.0") strict <- FALSE
+    if (inherits(f, "BatchtoolsFuture") && packageVersion("future.batchtools") <= "0.32.0") strict <- FALSE
+
+    if (strict) {
+      stopifnot(
+        inherits(r, "FutureCanceledError"),
+        f[["state"]] == "canceled"
+      )
+    } else {
+      stopifnot(inherits(r, "FutureInterruptError"))
+    }
   }
 })
 
