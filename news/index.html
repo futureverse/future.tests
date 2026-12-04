@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.tests</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0-9053</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0-9057</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,9 @@
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
 <div class="section level3">
 <h3 id="test-updates-development-version">Test Updates<a class="anchor" aria-label="anchor" href="#test-updates-development-version"></a></h3>
-<ul><li><p>Add tests asserting that misuse of the RNG, the global environment, connections, and graphics devices in a future is relayed as a <code>RngFutureWarning</code>, <code>GlobalEnvMisuseFutureWarning</code>, <code>ConnectionMisuseFutureWarning</code>, and <code>DeviceMisuseFutureWarning</code>, or the corresponding errors, depending on the <code>future.*.onMisuse</code> options.</p></li>
+<ul><li><p>Add test asserting that an <code>interrupt</code> condition signaled during future evaluation is relayed as a <code>FutureInterruptError</code>, also when <code>conditions = character(0)</code> or <code>conditions = NULL</code>.</p></li>
+<li><p>Tighten the <code>result()</code>-on-canceled-future regression test to assert that a <code>FutureCanceledError</code> (not just <code>FutureInterruptError</code>) is signaled and that <code>f[["state"]] == "canceled"</code> is preserved when the future was canceled before finishing.</p></li>
+<li><p>Add tests asserting that misuse of the RNG, the global environment, connections, and graphics devices in a future is relayed as a <code>RngFutureWarning</code>, <code>GlobalEnvMisuseFutureWarning</code>, <code>ConnectionMisuseFutureWarning</code>, and <code>DeviceMisuseFutureWarning</code>, or the corresponding errors, depending on the <code>future.*.onMisuse</code> options.</p></li>
 <li><p>Add test asserting that changes to existing R options, environment variables, and the working directory made by a future do not leak to the next future evaluated on the same worker. The test is skipped for backends that do not reuse workers.</p></li>
 <li>
 <p>Add tests asserting that (i) custom conditions, messages, and warnings are relayed with their classes, messages, and fields,</p>
