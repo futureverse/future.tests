@@ -2,6 +2,10 @@
 
 ## Test Updates
 
+ * Add test asserting that an `interrupt` condition signaled during
+   future evaluation is relayed as a `FutureInterruptError`, also when
+   `conditions = character(0)` or `conditions = NULL`.
+
  * Tighten the `result()`-on-canceled-future regression test to assert
    that a `FutureCanceledError` (not just `FutureInterruptError`) is
    signaled and that `f[["state"]] == "canceled"` is preserved when the
