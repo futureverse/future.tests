@@ -144,6 +144,50 @@ make_test(title = "cancel() - a future that has already been collected", args = 
 })
 
 
+make_test(title = "cancel() and result()", args = list(lazy = c(FALSE, TRUE), interrupt = c(FALSE, TRUE)), tags = c("cancel", "result", "devel"), {
+  if (packageVersion("future") < "1.82.0") {
+    future.tests::skip_test("Test requires future (>= 1.82.0)")
+  }
+
+  delay <- if (interrupt) 0.5 else 0.2
+  f <- future({
+    Sys.sleep(delay)
+    42L
+  }, lazy = lazy)
+
+  f <- cancel(f, interrupt = interrupt)
+  cat(sprintf("state = %s\n", sQuote(f[["state"]])))
+  stopifnot(f[["state"]] == "canceled")
+
+  r <- tryCatch(result(f), error = identity)
+  print(class(r))
+
+  ## A canceled future is invalid, whether it was interrupted or not
+  ## and whether it was lazy or not. Calling result() directly must
+  ## signal a FutureCanceledError and preserve state == "canceled".
+  strict <- TRUE
+  if (!lazy) {
+    if (inherits(f, "ClusterFuture") && packageVersion("future") <= "1.83.0") strict <- FALSE
+    if (inherits(f, "CallrFuture") && packageVersion("future.callr") <= "1.0.2") strict <- FALSE
+    if (inherits(f, "MiraiFuture") && packageVersion("future.mirai") <= "1.1.0") strict <- FALSE
+    if (inherits(f, "MizuFuture") && packageVersion("future.mizu") <= "0.1.1") strict <- FALSE
+    if (inherits(f, "BatchtoolsFuture") && packageVersion("future.batchtools") <= "0.32.0") strict <- FALSE
+  }
+
+  if (strict) {
+    stopifnot(
+      inherits(r, "FutureCanceledError"),
+      f[["state"]] == "canceled"
+    )
+  } else {
+    stopifnot(
+      inherits(r, "FutureInterruptError") ||
+      (inherits(r, "FutureResult") && f[["state"]] == "finished")
+    )
+  }
+})
+
+
 make_test(title = "cancel() - containers (list, listenv, environment)", tags = c("cancel", "containers"), {
   if (packageVersion("future") < "1.82.0") {
     future.tests::skip_test("Test requires future (>= 1.82.0)")
