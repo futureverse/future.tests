@@ -91,6 +91,43 @@ make_test(title = "resolved() and value() - immediate conditions are not re-sign
 })
 
 
+make_test(title = "value() - immediate conditions are signaled without prior resolved()", tags = c("future", "conditions", "immediateCondition", "devel"), {
+  if (packageVersion("future") <= "1.82.0") {
+    future.tests::skip_test("Test requires future (> 1.82.0)")
+  }
+
+  f0 <- future(NULL)
+  v <- value(f0)
+
+  if (inherits(f0, "CallrFuture") && packageVersion("future.callr") < "1.0.2-9003") {
+    future.tests::skip_test("Test requires future.callr (>= 1.0.2-9003)")
+  }
+
+  cond <- structure(
+    class = c("myImmediateCondition", "immediateCondition", "condition"),
+    list(message = "hello", call = NULL)
+  )
+
+  count <- 0L
+  f <- withCallingHandlers({
+    future({ signalCondition(cond); 42L })
+  }, myImmediateCondition = function(c) count <<- count + 1L)
+
+  ## Collect value directly without polling resolved() first
+  withCallingHandlers({
+    v <- value(f)
+  }, myImmediateCondition = function(c) count <<- count + 1L)
+  stopifnot(identical(v, 42L), count >= 1L)
+
+  ## The immediate condition must also be recorded in result(f)$conditions
+  r <- result(f)
+  has_cond <- any(vapply(r[["conditions"]], FUN = function(c) {
+    inherits(c[["condition"]], "myImmediateCondition")
+  }, FUN.VALUE = FALSE))
+  stopifnot(has_cond)
+})
+
+
 make_test(title = "makeClusterFuture() - language objects are passed as-is", tags = c("future", "makeClusterFuture", "devel"), {
   if (getRversion() < "4.4") {
     future.tests::skip_test("Test requires R (>= 4.4.0)")

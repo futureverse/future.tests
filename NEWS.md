@@ -2,6 +2,10 @@
 
 ## Test Updates
 
+ * Add test asserting that `immediateCondition`s are signaled and
+   recorded in `result(f)$conditions` when `value(f)` is called
+   directly without a prior `resolved(f)` call.
+
  * Add test asserting that an `interrupt` condition signaled during
    future evaluation is relayed as a `FutureInterruptError`, also when
    `conditions = character(0)` or `conditions = NULL`.
