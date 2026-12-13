@@ -4,6 +4,15 @@
 
 ### Test Updates
 
+- Add `cancel()` and `result()` test asserting that calling `result()`
+  directly on a canceled future (both `lazy = FALSE`/`TRUE` and
+  `interrupt = FALSE`/`TRUE`) signals a `FutureCanceledError` and
+  preserves `state == "canceled"`.
+
+- Add test asserting that `immediateCondition`s are signaled and
+  recorded in `result(f)$conditions` when `value(f)` is called directly
+  without a prior `resolved(f)` call.
+
 - Add test asserting that an `interrupt` condition signaled during
   future evaluation is relayed as a `FutureInterruptError`, also when
   `conditions = character(0)` or `conditions = NULL`.
