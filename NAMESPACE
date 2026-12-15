@@ -55,7 +55,6 @@ importFrom(utils,
   capture.output,
   file_test,
   head,
-  packageVersion,
   str,
   tail
 )

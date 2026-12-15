@@ -62,7 +62,6 @@
 #'
 #' @importFrom cli rule
 #' @importFrom sessioninfo session_info
-#' @importFrom utils packageVersion
 #' @importFrom future availableCores plan
 #' @export
 check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL, settings = TRUE, session_info = FALSE, envir = parent.frame(), local = TRUE, debug = FALSE, exit_value = !interactive(), .args = commandArgs()) {
@@ -161,14 +160,14 @@ check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL,
   }
 
   if (action == "version") {
-    cat(as.character(packageVersion(.packageName)), "\n", sep = "")
+    cat(as.character(get_namespace_version(.packageName)), "\n", sep = "")
     return(invisible())
   }
 
   if (settings) {
     print(rule(left = "Settings", col = "cyan"))
-    cat(sprintf("- future version            : %s\n", packageVersion("future")))
-    cat(sprintf("- future.tests version      : %s\n", packageVersion("future.tests")))
+    cat(sprintf("- future version            : %s\n", get_namespace_version("future")))
+    cat(sprintf("- future.tests version      : %s\n", get_namespace_version("future.tests")))
     cat(sprintf("- R_FUTURE_TESTS_ROOT       : %s\n", Sys.getenv("R_FUTURE_TESTS_ROOT")))
     cat(sprintf("- Option 'future.tests.root': %s\n", getOption("future.tests.root", "NULL")))
     cat(sprintf("- Default test set folder   : %s\n", system.file("test-db", package = "future.tests", mustWork = TRUE)))

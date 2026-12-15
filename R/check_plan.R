@@ -49,7 +49,7 @@ check_plan <- function(tests = test_db(), defaults = list(), timeout = getOption
     }
   }
   if (!is.null(pkg)) {
-    pkg_version <- packageVersion(pkg)
+    pkg_version <- get_namespace_version(pkg)
     cat(sprintf("%s Backend package: %s %s\n", info, pkg, pkg_version))
   } else {
     cat(sprintf("%s Package: ???\n", note))
