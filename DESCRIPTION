@@ -1,6 +1,6 @@
 Package: future.tests
 Title: Test Suite for 'Future API' Backends
-Version: 1.0.0-9059
+Version: 1.0.0-9060
 Authors@R: c(
     person("Henrik", "Bengtsson", role = c("aut", "cre", "cph"), email = "henrikb@braju.com",
            comment = c(ORCID = "0000-0002-7579-5165")),
@@ -19,7 +19,8 @@ Suggests:
     base64enc,
     tools,
     data.table,
-    ff
+    ff,
+    listenv
 VignetteBuilder: future.tests
 License: Apache License (>= 2)
 Encoding: UTF-8

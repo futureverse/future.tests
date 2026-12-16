@@ -83,14 +83,16 @@ make_test(title = "resolve(<environment/listenv>, idxs) - only resolves selected
   stopifnot(identical(value(env$b), 2L))
 
   ## listenv
-  le <- listenv::listenv()
-  le[[1]] <- future(1L, lazy = TRUE)
-  le[[2]] <- future(2L, lazy = TRUE)
-  y <- resolve(le, idxs = 1L)
-  stopifnot(
-    identical(y, le),
-    resolved(le[[1]]),
-    identical(le[[2]][["state"]], "created")
-  )
-  stopifnot(identical(value(le[[2]]), 2L))
+  if (requireNamespace("listenv", quietly = TRUE)) {
+      le <- listenv::listenv()
+      le[[1]] <- future(1L, lazy = TRUE)
+      le[[2]] <- future(2L, lazy = TRUE)
+      y <- resolve(le, idxs = 1L)
+      stopifnot(
+        identical(y, le),
+        resolved(le[[1]]),
+        identical(le[[2]][["state"]], "created")
+      )
+      stopifnot(identical(value(le[[2]]), 2L))
+  }
 })

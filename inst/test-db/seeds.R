@@ -88,12 +88,13 @@ fsample <- function(x, size = 2L, seed = NULL, what = c("future", "%<-%"), lazy 
     }
     res <- value(fs)
   } else {
-    res <- listenv::listenv()
+    res <- new.env()
+    names <- as.character(seq_len(size))
     for (ii in seq_len(size)) {
       .seed <- parallel::nextRNGStream(.seed)
-      res[[ii]] %<-% { sample(x, size = 1L) } %lazy% lazy %seed% .seed
+      res[[names[ii]]] %<-% { sample(x, size = 1L) } %lazy% lazy %seed% .seed
     }
-    res <- as.list(res)
+    res <- unname(mget(names, envir = res))
   }
   
   res

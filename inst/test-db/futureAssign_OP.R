@@ -22,6 +22,10 @@ make_test(title = "%<-% - errors", args = list(lazy = c(FALSE, TRUE)), tags = c(
 
 
 make_test(title = "%<-% - errors and listenv", args = list(lazy = c(FALSE, TRUE)), tags = c("%<-%", "lazy", "error", "listenv"), {
+  if (!requireNamespace("listenv", quietly = TRUE)) {
+    future.tests::skip_test("Test requires the 'listenv' package")
+  }
+
   y <- listenv::listenv()
   for (ii in 1:3) {
     y[[ii]] %<-% {
@@ -88,12 +92,14 @@ make_test(title = "futureOf(), futures(), and infix operators", tags = c("%<-%",
   stopifnot(identical(v, 42L))
 
   ## futures() on listenv
-  le <- listenv::listenv()
-  le[[1]] %<-% { 1L }
-  le[[2]] <- 2L
-  fs <- futures(le)
-  stopifnot(inherits(fs[[1]], "Future"), identical(fs[[2]], 2L))
-  stopifnot(identical(as.list(le), list(1L, 2L)))
+  if (requireNamespace("listenv", quietly = TRUE)) {
+      le <- listenv::listenv()
+      le[[1]] %<-% { 1L }
+      le[[2]] <- 2L
+      fs <- futures(le)
+      stopifnot(inherits(fs[[1]], "Future"), identical(fs[[2]], 2L))
+      stopifnot(identical(as.list(le), list(1L, 2L)))
+  }
 
   ## %globals%
   a <- 10L

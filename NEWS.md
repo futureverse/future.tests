@@ -2,6 +2,9 @@
 
 ## Test Updates
 
+ * Tests no longer assume that the **listenv** package is installed.
+   Tests, or parts of tests, that require it are skipped otherwise.
+
  * Add `cancel()` and `result()` test asserting that calling `result()`
    directly on a canceled future (both `lazy = FALSE`/`TRUE` and
    `interrupt = FALSE`/`TRUE`) signals a `FutureCanceledError` and

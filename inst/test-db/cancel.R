@@ -203,14 +203,16 @@ make_test(title = "cancel() - containers (list, listenv, environment)", tags = c
   )
 
   ## listenv
-  le <- listenv::listenv()
-  le[[1]] <- future(1L, lazy = TRUE)
-  le[[2]] <- 2L
-  cancel(le)
-  stopifnot(
-    inherits(tryCatch(value(le[[1]]), error = identity), "FutureCanceledError"),
-    identical(le[[2]], 2L)
-  )
+  if (requireNamespace("listenv", quietly = TRUE)) {
+      le <- listenv::listenv()
+      le[[1]] <- future(1L, lazy = TRUE)
+      le[[2]] <- 2L
+      cancel(le)
+      stopifnot(
+        inherits(tryCatch(value(le[[1]]), error = identity), "FutureCanceledError"),
+        identical(le[[2]], 2L)
+      )
+  }
 
   ## environment
   env <- new.env(parent = emptyenv())

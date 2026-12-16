@@ -60,6 +60,10 @@ make_test(title = "future(..., packages = 'missing-package') - backend remains u
 
 
 make_test(title = "value(<listenv>, idxs)", tags = c("value", "listenv"), {
+  if (!requireNamespace("listenv", quietly = TRUE)) {
+    future.tests::skip_test("Test requires the 'listenv' package")
+  }
+
   x <- listenv::listenv()
   for (kk in 1:3) x[[kk]] <- future(kk * 10L)
 
