@@ -1,4 +1,4 @@
-# Version (development version)
+# Version 1.1.0 [2026-12-21]
 
 ## Significant Changes
 
@@ -219,7 +219,6 @@
 
  * `along_test_plans()` dropped errors and `NULL` results. Errors are
    now returned as the result for the plan, and evaluation continues.
-
 
 ## Miscellaneous
 
