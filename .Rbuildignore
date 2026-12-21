@@ -9,11 +9,10 @@
 ^revdep
 ^vignettes/.*[.](pdf|PDF)$
 ^vignettes/.*[.](r|R)$
-^CONDUCT[.]md$
-^CONTRIBUTING[.]md$
 ^LICENSE\.md$
 ^Makefile$
 ^Makefile.*
 ^backend_results/
 ^screencast.json$
 
+^CITATION\.cff$

@@ -63,17 +63,11 @@ make_test(title = 'futureCall() - globals = list(a = 3)', args = list(lazy = c(F
   f <- futureCall(function(x, y) a * (x - y), args = args, globals = list(a = 3), lazy = lazy)
   rm(list = "args")
   print(f)
-  
-  res <- tryCatch({
-    v <- value(f)
-  }, error = identity)
-  stopifnot(!inherits(res, "FutureError"))
-  if (!inherits(res, "error")) {
-    str(list(globals = globals, lazy = lazy, v0 = v0, v = v))
-    stopifnot(all.equal(v, v0))
-  } else {
-    stopifnot(!globals)
-  }
+
+  ## Global 'a' is passed explicitly, so this must always work
+  v <- value(f)
+  str(list(lazy = lazy, v0 = v0, v = v))
+  stopifnot(all.equal(v, v0))
 })
 
 
@@ -102,8 +96,19 @@ make_test(title = 'futureCall() - globals = "a"', args = list(lazy = c(FALSE, TR
   }, error = identity)
   stopifnot(!inherits(res, "FutureError"))
   
-  if (!inherits(res, "error")) {
-    stopifnot(all.equal(v, v0))
-  } else {
-  }
+  stopifnot(!inherits(res, "error"), all.equal(v, v0))
+})
+
+
+make_test(title = "futureCall() - language objects in 'args' are passed as-is", args = list(lazy = c(FALSE, TRUE)), tags = c("futureCall", "lazy"), {
+  ## None of 'y', 'a', and 'b' exist, so if they were evaluated, we would
+  ## get an "object not found" error
+  args <- list(quote(y), quote(a + b))
+  f <- futureCall(list, args = args, lazy = lazy)
+  v <- value(f)
+  stopifnot(
+    is.list(v), length(v) == 2L,
+    identical(v[[1]], quote(y)),
+    identical(v[[2]], quote(a + b))
+  )
 })

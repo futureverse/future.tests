@@ -1,4 +1,236 @@
-# Version 1.0.0
+# Version 1.1.0 [2026-12-21]
+
+## Significant Changes
+
+ * Now requires **future** (>= 1.83.0).  Tests no longer check for, or
+   work around, older versions of **future**.
+
+## Test Updates
+
+ * Tests no longer assume that the **listenv** package is installed.
+   Tests, or parts of tests, that require it are skipped otherwise.
+
+ * Add `cancel()` and `result()` test asserting that calling `result()`
+   directly on a canceled future (both `lazy = FALSE`/`TRUE` and
+   `interrupt = FALSE`/`TRUE`) signals a `FutureCanceledError` and
+   preserves `state == "canceled"`.
+
+ * Add test asserting that `immediateCondition`s are signaled and
+   recorded in `result(f)$conditions` when `value(f)` is called
+   directly without a prior `resolved(f)` call.
+
+ * Add test asserting that an `interrupt` condition signaled during
+   future evaluation is relayed as a `FutureInterruptError`, also when
+   `conditions = character(0)` or `conditions = NULL`.
+
+ * Tighten the `result()`-on-canceled-future regression test to assert
+   that a `FutureCanceledError` (not just `FutureInterruptError`) is
+   signaled and that `f[["state"]] == "canceled"` is preserved when the
+   future was canceled before finishing.
+
+ * Add tests asserting that misuse of the RNG, the global environment,
+   connections, and graphics devices in a future is relayed as a
+   `RngFutureWarning`, `GlobalEnvMisuseFutureWarning`,
+   `ConnectionMisuseFutureWarning`, and `DeviceMisuseFutureWarning`,
+   or the corresponding errors, depending on the `future.*.onMisuse`
+   options.
+
+ * Add test asserting that changes to existing R options, environment
+   variables, and the working directory made by a future do not leak
+   to the next future evaluated on the same worker. The test is
+   skipped for backends that do not reuse workers.
+
+ * Add tests asserting that (i) custom conditions, messages, and
+   warnings are relayed with their classes, messages, and fields,
+   (ii) errors are relayed with their class, message, and fields, also
+   with `conditions = character(0)`, and (iii) argument `conditions`
+   controls which conditions are captured and relayed, including the
+   `exclude` attribute.
+
+ * Add test asserting that when a worker terminates abruptly while
+   evaluating a future, `value()` signals a `FutureError`, and the
+   backend remains usable for subsequent futures. The test is skipped
+   for backends that evaluate futures in the current R session.
+
+ * Add tests for `future(..., label = ...)`, `futureOf()`, `futures()`,
+   and infix operators `%label%`, `%globals%`, `%packages%`, and
+   `%conditions%`.
+
+ * Add container tests for `resolve(<environment/listenv>, idxs)`,
+   `value(<environment>)`, `value(<list>)` relaying stdout/messages in
+   order with non-future elements, and `cancel()` on `list`, `listenv`,
+   and `environment` containers.
+
+ * Add test for RNG reproducibility with `future(..., seed = TRUE)` and
+   `future(..., seed = <integer>)`.
+
+ * Add test for `value(..., drop = TRUE)` asserting that a subsequent
+   `value()` signals `FutureDroppedError` and that `cancel()` on a
+   dropped future is a no-op.
+
+ * Add `FutureBackend` API tests for `print()`, `listFutures()`, and
+   `maxSizeOfObjects` rejecting oversized globals.
+
+ * Add tests for `reset()` on finished, failed, canceled, and running
+   futures.
+
+ * Add test for `nbrOfFreeWorkers()`, including `background = TRUE`
+   and verifying that free workers decrement while a future is running
+   and are restored after `value()`.
+
+ * Add test asserting that after `future(..., packages = "missing-package")`
+   fails, the future is not left in a `"submitted"` or `"running"` state,
+   can be `reset()`, frees its worker slot, and leaves the backend usable
+   for subsequent futures.
+
+ * Add test asserting that `resolved()` does not update the RNG state.
+
+ * Now asserting that immediate conditions are relayed, where possible.
+
+ * The test for `cancel()` and `value()` now asserts that `value()` on
+   a canceled future signals a `FutureCanceledError`, which inherits
+   from `FutureInterruptError`, also when canceled with
+   `interrupt = FALSE`, when the backend does not support interrupts,
+   and for lazy futures. A new test asserts the same for a future that
+   has already been collected. The new assertions are skipped when
+   testing against a version of the **future** package that does not
+   yet include the corresponding bug fix.
+
+ * Add tests for `value()` on lists of futures asserting that (i)
+   argument `init` of `reduce`, and arguments `stdout` and `signal`,
+   are respected also with `inorder = FALSE`, (ii) an error cancels
+   and resolves the remaining futures, without launching lazy ones,
+   (iii) a future that returns an error object is not mistaken for a
+   failed future, and (iv) standard output and messages of all
+   futures are relayed in order also with `drop = TRUE`.
+
+ * Add test asserting that `futureCall()` passes language objects, e.g.
+   symbols and calls, in argument `args` as-is to `FUN`.
+
+ * The above tests are skipped when testing against a version of the
+   **future** package that does not yet include the corresponding bug
+   fix.
+
+ * Add tests for (i) globals specified as a character vector with
+   attributes `add` and `ignore`, (ii) unused variables not being
+   exported as globals, (iii) a global `...` together with a global
+   `...future.FUN()`, (iv) switching plan while a future is running,
+   (v) repeated `value()` on an interrupted future, (vi) launching
+   many futures without leaving unused connections behind, (vii)
+   immediate conditions not being re-signaled, and (viii)
+   `makeClusterFuture()` passing language objects as-is and supporting
+   `clusterEvalQ()` that only attaches packages.
+
+ * Add tests for (i) `future(..., packages = "missing-package")`
+   signaling an error, (ii) `value(<listenv>, idxs)`, (iii)
+   `value(<list>, reduce = structure("+", init = 42))`, (iv) `result()`
+   on a canceled and interrupted future, and (v) errors from a
+   `makeClusterFuture()` cluster being signaled as by other clusters.
+
+## New Features
+
+ * `check()` gained argument `index` and command-line option
+   `--test-index=<index>` for running a subset of the tests by their
+   numbers, e.g. `--test-index=42` and `--test-index=2:13,14`.
+
+ * `run_tests()` gained argument `timeout`.
+
+## Bug Fixes
+
+ * `check_plan()` reported `Package: ???` instead of the backend
+   package and version for tweaked future plans, e.g.
+   `plan(multisession, workers = 2)`.
+
+ * Loading the package overwrote options `future.tests.debug` and
+   `mc.cores`, if already set. Now they are only set if not already
+   set, except that command-line option `--cores=<n>` still sets
+   `mc.cores`.
+
+ * `run_test(local = FALSE)` and `check(local = FALSE)` left the test
+   arguments, e.g. `lazy`, `globals`, and `stdout`, behind in the
+   evaluation environment, which by default is the global environment,
+   overwriting any existing variables with the same names. Now such
+   variables are removed or restored afterward.
+
+ * Test 'futureCall() - globals = list(a = 3)' used variable `globals`
+   without declaring it as a test argument, which caused it to fail
+   when run without `globals` among the default arguments, e.g. via
+   `run_tests()`.
+
+ * Popping the internal test-state stack when it was empty, e.g. after
+   resetting it, removed all environment variables and options. Now
+   it produces an error instead.
+
+ * `as.data.frame()` for a `TestResult` reported a skipped test as
+   successful, i.e. `success = TRUE`, whereas `print()` reports it as
+   `Success: NA`. Now `success` is `NA` also for skipped tests.
+
+ * When the future plan could not be restored after a test, an obscure
+   'invalid argument type' error message was produced instead of
+   reporting that the plan differed.
+
+ * `check(timeout = <seconds>)` no longer leaves option
+   `future.tests.timeout` set after returning.
+   
+ * `check()` failed to set the future plan when the specified plan
+   contained the word "plan", e.g. `--test-plan=planned::foo`.
+
+ * `check()` ignored command-line options `--session-info` and
+   `--debug`.
+
+ * `check()` produced garbled output with interleaved spinner frames
+   and test titles when standard output or standard error was not a
+   terminal, e.g. when the output was piped or written to a log
+   file. The in-place progress is now only shown when both are
+   terminals, which can be overridden by option
+   `future.tests.progress`.
+
+ * `check_plan()` and `as.data.frame()` for tests coerced character
+   test arguments to factors.
+   
+ * `check_plan()` failed with error 'is_string(left) is not TRUE' when
+   the call of the current future plan was long, e.g. when using
+   `--test-plan=` with a cluster of several workers.
+
+ * `check_plan(defaults = list())` silently skipped tests without
+   arguments.
+
+ * `run_tests(defaults = NULL)` failed with an error.
+
+ * `run_tests()` failed with its default arguments, because tests that
+   declare arguments, e.g. `lazy`, required those to be specified via
+   `defaults` or to exist in `envir`. Now such arguments default to the
+   first value declared by the test.
+
+ * `run_test()` recorded and restored the variables of its own call frame
+   instead of those of the environment where the test is evaluated, so
+   variables created by a test with `local = FALSE` were never removed.
+
+ * `run_test()` would use a function as the value of a missing test argument
+   when a function of the same name existed, e.g. `stdout()`, instead of
+   reporting the argument as missing.
+
+ * `make_test()` accepted a missing title (`NA`).
+
+ * `evaluate_expr()` and `run_test()` would fail with a 'reached
+   elapsed time limit' error when a test timed out.
+
+ * `subset_tests(args, defaults)` ignored the arguments of the tests.
+
+ * `along_test_plans()` dropped errors and `NULL` results. Errors are
+   now returned as the result for the plan, and evaluation continues.
+
+## Miscellaneous
+
+ * Package **utils** is now declared as an imported package instead of
+   just a suggested package.
+
+ * Now requires **future** (>= 1.80.0). Removed the tests' version
+   checks and skips for earlier **future** versions, which are no
+   longer needed.
+
+
+# Version 1.0.0 [2026-07-15]
 
 ## Significant Changes
 

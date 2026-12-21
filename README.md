@@ -28,9 +28,9 @@ All future backends implementing the Future API should validate that they confor
 ### From Within R
 
 ```r
-> results <- future.tests::check(plan = "multisession")
-> exit_code <- attr(results, "exit_code")
-> if (exit_code != 0) stop("One or more tests failed")
+results <- future.tests::check(plan = "multisession")
+exit_code <- attr(results, "exit_code")
+if (exit_code != 0) stop("One or more tests failed")
 ```
 
 ### From Outside R
@@ -59,11 +59,11 @@ install.packages("future.tests")
 
 ### Pre-release version
 
-To install the pre-release version that is available in Git branch `develop` on GitHub, use:
+To install the pre-release version, use:
+
 ```r
-remotes::install_github("futureverse/future.tests", ref="develop")
+install.packages("future.tests", repos = c("https://futureverse-devel.r-universe.dev", "https://cloud.r-project.org"))
 ```
-This will install the package from source.  
 
 <!-- pkgdown-drop-below -->
 

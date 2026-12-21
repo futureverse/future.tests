@@ -54,7 +54,12 @@ db_state <- local({
       if (debug) str(stack)
       stop_if_not(length(stack) == old_depth + 1L)
     } else if (action == "pop") {
-      stop_if_not(length(stack) >= 1L)
+      ## The last element is the empty, initial state, which must never
+      ## be popped, because undoing it would remove all environment
+      ## variables and options
+      if (length(stack) <= 1L) {
+        stop("Cannot pop state, because the state stack is empty")
+      }
 
       old_depth <- length(stack)
       state <- stack[[1L]]
@@ -88,7 +93,7 @@ db_state <- local({
 	## SPECIAL CASE: Do not remove options specific to the 'ff' package, cf.
 	## https://github.com/truecluster/ff/issues/14
 	skip <- c(skip, grep("^ff[[:alpha:]]+$", added, value = TRUE))
-	skip <- c(skip, grep("^datatable[.][[:alpha:]]+$", added, value = TRUE))
+	skip <- c(skip, grep("^datatable[.]", added, value = TRUE))
 
 	added <- setdiff(added, skip)
 	if (length(added) > 0) {
@@ -177,7 +182,7 @@ db_state <- local({
       ## - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
       if ("objects" %in% getOption("future.tests.undo")) local({
 	## If new objects were added, then remove them
-	added <- c(setdiff(ls(envir = state$envir), state$vars))
+	added <- setdiff(ls(envir = state$envir), names(state$vars))
 	if (length(added) > 0) {
 	  if (debug) {
 	    mdebug("Removing newly added variables: %s",
@@ -210,7 +215,7 @@ db_state <- local({
         plan(state_plan)
         
         ## FIXME: 'future' should guarantee this - just drop? /HB 2025-04-02
-        stop_if_not(all.equal(plan("list"), state_plan))
+        stop_if_not(isTRUE(all.equal(plan("list"), state_plan)))
       }
 
 #      message("*** ", state$title, " ... DONE")

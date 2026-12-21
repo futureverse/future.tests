@@ -125,3 +125,12 @@ parseCmdArgs <- function(cmdargs = getOption("future.tests.cmdargs", commandArgs
 
   args
 } # parseCmdArgs()
+
+get_namespace_version <- import_future("get_namespace_version", default = function(pkg) {
+  if (!isNamespaceLoaded(pkg)) {
+    stop(sprintf("Namespace is not loaded: %s", sQuote(pkg)), call. = FALSE)
+  }
+  v <- getNamespaceVersion(pkg)[[1L]]
+  structure(list(as.integer(strsplit(v, "[.-]")[[1L]])),
+            class = c("package_version", "numeric_version"))
+})

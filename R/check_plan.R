@@ -26,15 +26,30 @@ check_plan <- function(tests = test_db(), defaults = list(), timeout = getOption
   note <- yellow("N")
 
   plan <- plan("next")
-  plan_str <- deparse(attr(plan, "call"))
+  ## deparse() may split a long call into multiple strings
+  plan_str <- paste(trimws(deparse(attr(plan, "call"))), collapse = " ")
 
   test_results <- list()
   attr(test_results, "plan") <- plan
 
   print(rule(left = sprintf("Running %d test sets with %s", length(tests), plan_str), col = "cyan"))
   pkg <- environment(plan)$.packageName
+  if (is.null(pkg)) {
+    factory <- attr(plan, "factory", exact = TRUE)
+    if (is.function(factory)) pkg <- environment(factory)$.packageName
+  }
+  if (is.null(pkg)) {
+    env <- environment(plan)
+    while (!is.null(env) && !identical(env, emptyenv())) {
+      if (isNamespace(env)) {
+        pkg <- getNamespaceName(env)
+        break
+      }
+      env <- parent.env(env)
+    }
+  }
   if (!is.null(pkg)) {
-    pkg_version <- packageVersion(pkg)
+    pkg_version <- get_namespace_version(pkg)
     cat(sprintf("%s Backend package: %s %s\n", info, pkg, pkg_version))
   } else {
     cat(sprintf("%s Package: ???\n", note))
@@ -55,8 +70,10 @@ check_plan <- function(tests = test_db(), defaults = list(), timeout = getOption
     ## All combinations of arguments to test over
     if (length(test$args) == 0) {
      sets_of_args <- as.data.frame(defaults, stringsAsFactors = FALSE)
+     ## No defaults? Run the test once, without arguments
+     if (nrow(sets_of_args) == 0L) sets_of_args <- data.frame(row.names = 1L)
     } else {
-     sets_of_args <- do.call(expand.grid, test$args)
+     sets_of_args <- do.call(expand.grid, c(test$args, list(stringsAsFactors = FALSE)))
     }
     status <- rep("OK", times = nrow(sets_of_args))
     dts <- double(length = length(status))
@@ -68,14 +85,20 @@ check_plan <- function(tests = test_db(), defaults = list(), timeout = getOption
       result <- suppressWarnings({
         run_test(test, args = args, defaults = defaults, timeout = timeout, envir = envir, local = local)
       })
-      if (inherits(result$skipped, "TestSkipped")) {
+      ## Not run, e.g. because the test does not support the arguments?
+      not_run <- (length(result$time) < 2L)
+      if (not_run || inherits(result$skipped, "TestSkipped")) {
         status[[aa]] <- "SKIP"
       } else if (inherits(result$error, "TimeoutError")) {
         status[[aa]] <- "TIMEOUT"
       } else if (inherits(result$error, "error")) {
         status[[aa]] <- "ERROR"
       }
-      dts[aa] <- difftime(result$time[length(result$time)], result$time[1], units = "secs")
+      dts[aa] <- if (not_run) {
+        NA_real_
+      } else {
+        difftime(result$time[length(result$time)], result$time[1], units = "secs")
+      }
 
       test_results[[tt]][[aa]] <- result
     } ## for (aa ...)
@@ -124,7 +147,12 @@ check_plan <- function(tests = test_db(), defaults = list(), timeout = getOption
         } else if (status[aa] == "SKIP") {
           cat(sprintf("  %s %s\n", skip, args_tag))
           total["SKIP"] <- total["SKIP"] + 1L
-          msg <- conditionMessage(test_results[[tt]][[aa]]$skipped)
+          skipped <- test_results[[tt]][[aa]]$skipped
+          msg <- if (inherits(skipped, "TestSkipped")) {
+            conditionMessage(skipped)
+          } else {
+            "Not run (unsupported arguments)"
+          }
         } else if (status[aa] == "TIMEOUT") {
           cat(sprintf("  %s %s %s\n", timeout_error, args_tag, yellow(sprintf("(> %s)", pretty_sec(timeout)))))
           total["TIMEOUT"] <- total["TIMEOUT"] + 1L

@@ -1,3 +1,4 @@
+#' @importFrom utils head tail
 #' @export
 print.Test <- function(x, head = Inf, tail = head, ...) {
   s <- sprintf("%s:", class(x)[1])
@@ -54,7 +55,7 @@ as.data.frame.Test <- function(x, ..., expand = TRUE, arg_names = NULL) {
     if (nargs == 0) {
       args <- NULL
     } else {
-      args <- do.call(expand.grid, args)
+      args <- do.call(expand.grid, c(args, list(stringsAsFactors = FALSE)))
       n <- nrow(args)
       title <- rep(title, times = n)
       tags <- rep(tags, times = n)
@@ -73,7 +74,7 @@ as.data.frame.Test <- function(x, ..., expand = TRUE, arg_names = NULL) {
 #' @export
 rbind.Test <- function(...) {
   args <- list(...)
-  df <- lapply(args, FUN = as.data.frame, ..., stringsAsFactors = FALSE)
+  df <- lapply(args, FUN = as.data.frame, stringsAsFactors = FALSE)
   
   ## Intersection of all column names
   names <- unique(unlist(lapply(df, names)))

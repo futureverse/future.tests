@@ -15,6 +15,43 @@ make_test(title = 'Random Number Generation (RNG) - seeds and preserving RNGkind
 })
 
 
+make_test(title = 'Random Number Generation (RNG) - seed = TRUE and seed = <integer>', args = list(lazy = c(FALSE, TRUE)), tags = c("rng", "seed", "lazy", "auto-seed"), {
+  ## Reference values under sequential
+  ref <- local({
+    old_plan <- plan()
+    plan("sequential")
+    on.exit(plan(old_plan))
+
+    y_int <- value(future(rnorm(3L), seed = 42L, lazy = lazy))
+
+    set.seed(42L)
+    y_true <- value(future(rnorm(3L), seed = TRUE, lazy = lazy))
+    rng_after <- globalenv()$.Random.seed
+
+    list(y_int = y_int, y_true = y_true, rng_after = rng_after)
+  })
+
+  ## Fixed integer seed: reproducible and does not alter parent RNG state
+  set.seed(123L)
+  rng0 <- globalenv()$.Random.seed
+  y1 <- value(future(rnorm(3L), seed = 42L, lazy = lazy))
+  y2 <- value(future(rnorm(3L), seed = 42L, lazy = lazy))
+  stopifnot(
+    identical(y1, ref$y_int),
+    identical(y2, ref$y_int),
+    identical(globalenv()$.Random.seed, rng0)
+  )
+
+  ## seed = TRUE: reproducible across backends and advances parent RNG state identically
+  set.seed(42L)
+  y3 <- value(future(rnorm(3L), seed = TRUE, lazy = lazy))
+  stopifnot(
+    identical(y3, ref$y_true),
+    identical(globalenv()$.Random.seed, ref$rng_after)
+  )
+})
+
+
 
 ## See Section 6 on 'Random-number generation' in
 ## vignette("parallel", package = "parallel")
@@ -51,12 +88,13 @@ fsample <- function(x, size = 2L, seed = NULL, what = c("future", "%<-%"), lazy 
     }
     res <- value(fs)
   } else {
-    res <- listenv::listenv()
+    res <- new.env()
+    names <- as.character(seq_len(size))
     for (ii in seq_len(size)) {
       .seed <- parallel::nextRNGStream(.seed)
-      res[[ii]] %<-% { sample(x, size = 1L) } %lazy% lazy %seed% .seed
+      res[[names[ii]]] %<-% { sample(x, size = 1L) } %lazy% lazy %seed% .seed
     }
-    res <- as.list(res)
+    res <- unname(mget(names, envir = res))
   }
   
   res
@@ -146,6 +184,36 @@ make_test(title = 'Orchestration Stability - run() does not update RNG state', t
   v1 <- value(f1)
   stopifnot(identical(v1, 1))
   
+  v2 <- value(f2)
+  stopifnot(identical(v2, 2))
+})
+
+
+make_test(title = 'Orchestration Stability - resolved() does not update RNG state', tags = c("orchestration", "rng", "seed", "stealth", "resolved"), {
+  f1 <- future({ Sys.sleep(0.2); 1 })
+  f2 <- future(2, lazy = TRUE)
+
+  rng0 <- globalenv()$.Random.seed
+
+  while (!resolved(f1)) {
+    ## Assert RNG state is still the same
+    stopifnot(identical(globalenv()$.Random.seed, rng0))
+    Sys.sleep(0.05)
+  }
+  ## Assert RNG state is still the same
+  stopifnot(identical(globalenv()$.Random.seed, rng0))
+
+  while (!resolved(f2)) {
+    ## Assert RNG state is still the same
+    stopifnot(identical(globalenv()$.Random.seed, rng0))
+    Sys.sleep(0.05)
+  }
+  ## Assert RNG state is still the same
+  stopifnot(identical(globalenv()$.Random.seed, rng0))
+
+  v1 <- value(f1)
+  stopifnot(identical(v1, 1))
+
   v2 <- value(f2)
   stopifnot(identical(v2, 2))
 })

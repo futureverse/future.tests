@@ -25,14 +25,40 @@ run_test <- function(test, envir = parent.frame(), local = TRUE, args = list(), 
   if (length(defaults) > 0) stopifnot(is.list(defaults), !is.null(names(defaults)))
   stopifnot(is.numeric(timeout), length(timeout) == 1L, timeout > 0)
 
-  if (local) envir <- new.env(parent = envir)
+  if (local) {
+    envir <- new.env(parent = envir)
+  } else {
+    ## Record test-argument variables that will be overwritten in 'envir',
+    ## so that they can be restored, or removed, on exit
+    arg_vars <- unique(c(character(0L), names(defaults), names(args)))
+    existed <- vapply(arg_vars, FUN = exists, envir = envir, inherits = FALSE, FUN.VALUE = NA)
+    old_vars <- mget(arg_vars[existed], envir = envir, inherits = FALSE)
+  }
+
+  ## Pop test state, if pushed, and undo test-argument variables on exit.
+  ## The latter must be done after popping the test state, because that
+  ## restores the variables to what they were when the state was pushed
+  pushed <- FALSE
+  on.exit({
+    if (pushed) pop_state()
+    if (!local) {
+      rm(list = arg_vars[!existed], envir = envir, inherits = FALSE)
+      for (name in names(old_vars)) assign(name, old_vars[[name]], envir = envir)
+    }
+  })
+
   for (name in names(defaults)) assign(name, defaults[[name]], envir = envir)
   for (name in names(args)) assign(name, args[[name]], envir = envir)
 
   arg_names <- unique(c(names(test$args), names(defaults)))
   ## Record arguments used
   if (length(arg_names) > 0L) {
-    missing <- !sapply(arg_names, FUN = exists, envir = envir, inherits = TRUE)
+    ## Arguments are values, so ignore functions that happen to have the same
+    ## name, e.g. base::stdout(), which would otherwise be picked up
+    missing <- !vapply(arg_names, FUN = function(name) {
+      exists(name, envir = envir, inherits = TRUE) &&
+        !is.function(get(name, envir = envir, inherits = TRUE))
+    }, FUN.VALUE = NA)
     if (any(missing)) {
       names <- arg_names[missing]
       stop(sprintf("Cannot run test %s. One or more of the required arguments do not exist: %s", sQuote(test$title), paste(sQuote(names), collapse = ", ")))
@@ -52,11 +78,12 @@ run_test <- function(test, envir = parent.frame(), local = TRUE, args = list(), 
   }
 
   ## Push test state, which includes setting the future strategy
-  push_state(title = test$title)
+  push_state(title = test$title, envir = envir)
 
-  ## Pop test state on exit, which includes resetting the future strategy,
-  ## which in turn will shut down the future backend used during test
-  on.exit(pop_state())
+  ## The test state is popped on exit (see above), which includes resetting
+  ## the future strategy, which in turn will shut down the future backend
+  ## used during test
+  pushed <- TRUE
 
   if (test$reset_workers) {
     resetWorkers(plan())

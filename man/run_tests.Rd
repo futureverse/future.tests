@@ -9,7 +9,8 @@ run_tests(
   envir = parent.frame(),
   local = TRUE,
   defaults = list(),
-  output = "stdout+stderr"
+  output = "stdout+stderr",
+  timeout = getOption("future.tests.timeout", 30)
 )
 }
 \arguments{
@@ -22,10 +23,17 @@ run_tests(
 \item{defaults}{(optional) Named list with default argument values.}
 
 \item{output}{If TRUE, standard output is captured, otherwise not.}
+
+\item{timeout}{Maximum time allowed for evaluation before a timeout error is produced.}
 }
 \value{
 List of test results.
 }
 \description{
 Run All Tests
+}
+\details{
+Test arguments, declared by \code{args} of \code{\link[=make_test]{make_test()}}, that are neither
+specified via \code{defaults} nor exist in \code{envir}, are set to the first of
+the values declared by the test.
 }
