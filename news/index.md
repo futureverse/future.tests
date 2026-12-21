@@ -1,8 +1,16 @@
 # Changelog
 
-## Version (development version)
+## Version 1.1.0
+
+### Significant Changes
+
+- Now requires **future** (\>= 1.83.0). Tests no longer check for, or
+  work around, older versions of **future**.
 
 ### Test Updates
+
+- Tests no longer assume that the **listenv** package is installed.
+  Tests, or parts of tests, that require it are skipped otherwise.
 
 - Add `cancel()` and `result()` test asserting that calling `result()`
   directly on a canceled future (both `lazy = FALSE`/`TRUE` and
