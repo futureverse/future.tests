@@ -1,4 +1,4 @@
-# Version (development version)
+# Version 1.1.0 [2026-12-21]
 
 ## Significant Changes
 
@@ -220,7 +220,6 @@
  * `along_test_plans()` dropped errors and `NULL` results. Errors are
    now returned as the result for the plan, and evaluation continues.
 
-
 ## Miscellaneous
 
  * Package **utils** is now declared as an imported package instead of
@@ -231,7 +230,7 @@
    longer needed.
 
 
-# Version 1.0.0
+# Version 1.0.0 [2026-07-15]
 
 ## Significant Changes
 
