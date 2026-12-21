@@ -66,10 +66,6 @@ make_test(title = "resolve(<named matrix list of futures and values>) - time ord
 
 
 make_test(title = "resolve(<environment/listenv>, idxs) - only resolves selected elements", tags = c("resolve", "environment", "listenv", "containers"), {
-  if (packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future (> 1.82.0)")
-  }
-
   ## environment
   env <- new.env(parent = emptyenv())
   env$a <- future(1L, lazy = TRUE)

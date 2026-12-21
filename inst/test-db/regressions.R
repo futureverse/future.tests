@@ -1,11 +1,6 @@
 make_test(title = "future(..., packages = 'missing-package') - signals an error", tags = c("future", "packages", "error"), {
   f0 <- future(NULL)
   v <- value(f0)
-  if (inherits(f0, "BatchtoolsFuture") &&
-      packageVersion("future.batchtools") <= "0.32.0" &&
-      packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future.batchtools (> 0.32.0) or future (> 1.82.0)")
-  }
 
   res <- tryCatch({
     f <- future(42L, packages = "missing-package")
@@ -19,9 +14,6 @@ make_test(title = "future(..., packages = 'missing-package') - signals an error"
 make_test(title = "future(..., packages = 'missing-package') - backend remains usable afterward", tags = c("future", "packages", "error", "reset", "recovery", "devel"), reset_workers = TRUE, {
   f0 <- future(NULL)
   v <- value(f0)
-  if (inherits(f0, "MulticoreFuture") && packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future (> 1.82.0) for MulticoreFuture")
-  }
   if (inherits(f0, "CallrFuture") && packageVersion("future.callr") <= "1.0.2") {
     future.tests::skip_test("Test requires future.callr (> 1.0.2)")
   }
@@ -95,7 +87,6 @@ make_test(title = "result() - on a canceled and interrupted future", tags = c("f
     stopifnot(f[["state"]] == "finished")
   } else {
     strict <- TRUE
-    if (inherits(f, "MulticoreFuture") && packageVersion("future") <= "1.82.0") strict <- FALSE
     if (inherits(f, "CallrFuture") && packageVersion("future.callr") <= "1.0.2") strict <- FALSE
     if (inherits(f, "MiraiFuture") && packageVersion("future.mirai") <= "1.1.0") strict <- FALSE
     if (inherits(f, "MizuFuture") && packageVersion("future.mizu") <= "0.1.0") strict <- FALSE

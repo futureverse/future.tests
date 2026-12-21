@@ -206,10 +206,6 @@ make_test(title = "future() - argument 'conditions' controls which conditions ar
 
 
 make_test(title = "future() - interrupts are signaled as FutureInterruptError regardless of 'conditions'", args = list(), tags = c("future", "conditions", "interrupt", "devel"), {
-  if (packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future (> 1.82.0)")
-  }
-
   icond <- structure(list(), class = c("interrupt", "condition"))
   for (conditions in list("condition", character(0L), NULL)) {
     f <- future({ signalCondition(icond); 42L }, conditions = conditions)

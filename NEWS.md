@@ -1,5 +1,10 @@
 # Version (development version)
 
+## Significant Changes
+
+ * Now requires **future** (>= 1.83.0).  Tests no longer check for, or
+   work around, older versions of **future**.
+
 ## Test Updates
 
  * Tests no longer assume that the **listenv** package is installed.

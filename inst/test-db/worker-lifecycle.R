@@ -61,10 +61,6 @@ make_test(title = "resolved() and value() - immediate conditions are not re-sign
     future.tests::skip_test("Test requires future.batchtools (>= 0.30.0-9001)")
   }
 
-  if (packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future (> 1.82.0)")
-  }
-
   cond <- structure(
     class = c("myImmediateCondition", "immediateCondition", "condition"),
     list(message = "hello", call = NULL)
@@ -92,10 +88,6 @@ make_test(title = "resolved() and value() - immediate conditions are not re-sign
 
 
 make_test(title = "value() - immediate conditions are signaled without prior resolved()", tags = c("future", "conditions", "immediateCondition", "devel"), {
-  if (packageVersion("future") <= "1.82.0") {
-    future.tests::skip_test("Test requires future (> 1.82.0)")
-  }
-
   f0 <- future(NULL)
   v <- value(f0)
 
@@ -131,9 +123,6 @@ make_test(title = "value() - immediate conditions are signaled without prior res
 make_test(title = "makeClusterFuture() - language objects are passed as-is", tags = c("future", "makeClusterFuture", "devel"), {
   if (getRversion() < "4.4") {
     future.tests::skip_test("Test requires R (>= 4.4.0)")
-  }
-  if (packageVersion("future") < "1.82.0") {
-    future.tests::skip_test("Test requires future (>= 1.82.0)")
   }
   if (!is.finite(nbrOfWorkers())) {
     future.tests::skip_test("Test requires a finite number of workers")
