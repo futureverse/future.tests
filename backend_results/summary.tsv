@@ -1,10 +1,10 @@
-future.batchtools,batchtools_bash	4m 55.9s	[32m142 ok [32m✔[32m[39m	[34m3 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future.batchtools,batchtools_local	3m 58.6s	[32m142 ok [32m✔[32m[39m	[34m3 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future.callr,callr	8m 18.4s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future,cluster	38.1s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future.mirai,mirai_multisession	1m 41.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future.mizu,mizu_multisession	36.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future,multicore	25.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future,multisession	36.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future,sequential	18.3s	[32m141 ok [32m✔[32m[39m	[34m4 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
-future.wine,wine_multisession	39.2s	[32m140 ok [32m✔[32m[39m	[34m5 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.batchtools,batchtools_bash	5m 15.2s	[32m144 ok [32m✔[32m[39m	[34m3 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.batchtools,batchtools_local	4m 11.6s	[32m144 ok [32m✔[32m[39m	[34m3 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.callr,callr	9m 29.2s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future,cluster	39.2s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.mirai,mirai_multisession	1m 53.4s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.mizu,mizu_multisession	37.4s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future,multicore	26.4s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future,multisession	37.3s	[32m147 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future,sequential	18.8s	[32m143 ok [32m✔[32m[39m	[34m4 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.wine,wine_multisession	39.4s	[32m140 ok [32m✔[32m[39m	[34m7 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
