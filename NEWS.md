@@ -22,6 +22,13 @@
  * Test on future assignments with errors specified `%lazy%` on the
    surrounding `for` loop body instead of on the future assignment.
 
+ * Tests that require the **data.table**, **ff**, or **listenv** package
+   on the parallel workers are now skipped if that package is not
+   installed there.  Previously, they only checked that the package was
+   installed in the main R session, which resulted in test errors when
+   the workers run in a different environment, e.g. in a Linux
+   container, in a virtual machine, on a remote machine, or in Wine.
+
 
 # Version 1.1.0 [2026-12-21]
 

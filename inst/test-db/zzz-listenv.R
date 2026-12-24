@@ -223,6 +223,9 @@ make_test(title = "future() - listenv as a global variable", args = list(lazy = 
   if (!requireNamespace("listenv", quietly = TRUE)) {
     future.tests::skip_test("Test requires the 'listenv' package")
   }
+  if (!value(future(nzchar(system.file(package = "listenv"))))) {
+    future.tests::skip_test("Test requires the 'listenv' package on the worker")
+  }
 
   ## Older versions do not tell future that package 'listenv' is needed
   if (utils::packageVersion("listenv") < "1.2.0") {

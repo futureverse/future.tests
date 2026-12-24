@@ -3,6 +3,9 @@ make_test(title = "future() - preserve R options (data.table)", tags = c("future
   if (!requireNamespace("data.table")) {
     future.tests::skip_test("Test requires the 'data.table' package")
   }
+  if (!value(future(nzchar(system.file(package = "data.table"))))) {
+    future.tests::skip_test("Test requires the 'data.table' package on the worker")
+  }
 
   data.table <- data.table::data.table
   for (kk in 1:2) {

@@ -3,6 +3,9 @@ make_test(title = "future() - 'data.table' inject", tags = c("future", "options"
   if (!requireNamespace("data.table")) {
     future.tests::skip_test("Test requires the 'data.table' package")
   }
+  if (!value(future(nzchar(system.file(package = "data.table"))))) {
+    future.tests::skip_test("Test requires the 'data.table' package on the worker")
+  }
   
   dt <- data.table::data.table
   f <- future(dt, packages = "data.table")
@@ -14,6 +17,9 @@ make_test(title = "future() - 'data.table' inject", tags = c("future", "options"
 make_test(title = "future() - can load 'ff' package", tags = c("future", "options", "reset", "ff"), {
   if (!requireNamespace("ff")) {
     future.tests::skip_test("Test requires the 'ff' package")
+  }
+  if (!value(future(nzchar(system.file(package = "ff"))))) {
+    future.tests::skip_test("Test requires the 'ff' package on the worker")
   }
 
   f <- future(requireNamespace("ff"))
@@ -27,6 +33,9 @@ make_test(title = "future() - can attach 'ff' package", tags = c("future", "opti
   if (!requireNamespace("ff")) {
     future.tests::skip_test("Test requires the 'ff' package")
   }
+  if (!value(future(nzchar(system.file(package = "ff"))))) {
+    future.tests::skip_test("Test requires the 'ff' package on the worker")
+  }
 
   f <- future(require("ff"))
   v <- value(f)
@@ -39,6 +48,9 @@ make_test(title = "future() - can attach 'ff' package", tags = c("future", "opti
 make_test(title = "future() - preserve R options (ff)", tags = c("future", "options", "reset", "ff"), {
   if (!requireNamespace("ff")) {
     future.tests::skip_test("Test requires the 'ff' package")
+  }
+  if (!value(future(nzchar(system.file(package = "ff"))))) {
+    future.tests::skip_test("Test requires the 'ff' package on the worker")
   }
 
   ## AD HOC: Skip if not parallelizing on localhost
