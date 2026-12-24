@@ -49,14 +49,21 @@ make_test(title = "future() - preserve R options (ff)", tags = c("future", "opti
   if (!requireNamespace("ff")) {
     future.tests::skip_test("Test requires the 'ff' package")
   }
-  if (!value(future(nzchar(system.file(package = "ff"))))) {
+
+  ## Check everything needed on the worker using a single future, because
+  ## this test launches many futures and might otherwise time out when
+  ## launching futures is slow, e.g. with future.callr
+  info <- Sys.info()
+  worker <- value(future(list(
+    has_ff       = nzchar(system.file(package = "ff")),
+    is_localhost = identical(Sys.info(), info)
+  )))
+  if (!worker[["has_ff"]]) {
     future.tests::skip_test("Test requires the 'ff' package on the worker")
   }
 
   ## AD HOC: Skip if not parallelizing on localhost
-  info <- Sys.info()
-  is_localhost <- value(future(identical(Sys.info(), info)))
-  if (!is_localhost) {
+  if (!worker[["is_localhost"]]) {
     future.tests::skip_test("Test only valid on localhost workers")
   }    
 
