@@ -7,3 +7,4 @@ future.mizu,mizu_multisession	36.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips 
 future,multicore	25.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
 future,multisession	36.5s	[32m145 ok [32m✔[32m[39m	[34m0 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
 future,sequential	18.3s	[32m141 ok [32m✔[32m[39m	[34m4 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
+future.wine,wine_multisession	39.2s	[32m140 ok [32m✔[32m[39m	[34m5 skips [34m★[34m[39m | [31m0 errors [31m✖[31m[39m | [33m0 timeouts [33mT[33m[39m
