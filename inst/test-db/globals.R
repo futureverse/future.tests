@@ -110,3 +110,27 @@ make_test(title = "future() - global '...' together with global '...future.FUN'"
     identical(parent.env(env_FUN), parent_FUN)
   )
 })
+
+
+make_test(title = "future() - S4 object from a package that is loaded, but not attached", args = list(lazy = c(FALSE, TRUE)), tags = c("future", "globals", "packages", "lazy", "S4"), {
+  ## Older versions do not load such packages on the workers. The version
+  ## matters both here and on the workers, which might differ
+  if (utils::packageVersion("future") < "1.83.0-9020") {
+    future.tests::skip_test("Test requires future (>= 1.83.0-9020)")
+  }
+  if (!value(future(utils::packageVersion("future") >= "1.83.0-9020"))) {
+    future.tests::skip_test("Test requires future (>= 1.83.0-9020) on the worker")
+  }
+
+  ## Package 'stats4' comes with R, but is not attached by default. Its S4
+  ## methods are only found if it is loaded where the future is evaluated.
+  ## If not, show() silently falls back to the default show() output
+  fit <- stats4::mle(function(mu = 1) sum((1:4 - mu)^2), method = "BFGS")
+  has_coefs <- function(output) any(grepl("^Coefficients:", output))
+  stopifnot(isS4(fit), has_coefs(utils::capture.output(show(fit))))
+
+  f <- future(utils::capture.output(show(fit)), lazy = lazy)
+  v <- value(f)
+  print(v)
+  stopifnot(has_coefs(v))
+})
