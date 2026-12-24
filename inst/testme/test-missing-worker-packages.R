@@ -12,7 +12,12 @@ cl <- makeClusterPSOCK(1L)
 ## library is changed
 void <- parallel::clusterEvalQ(cl, {
   library(future)
-  .libPaths(tempdir(), include.site = FALSE)
+  if (getRversion() >= "4.1.0") {
+    .libPaths(tempdir(), include.site = FALSE)
+  } else {
+    ## WORKAROUND: Argument 'include.site' was introduced in R 4.1.0
+    assign(".lib.loc", c(tempdir(), .Library), envir = environment(.libPaths))
+  }
   NULL
 })
 
