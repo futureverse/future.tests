@@ -63,12 +63,16 @@ make_test(title = "future() - connection misuse is relayed", tags = c("future", 
     conns <- showConnections(all = TRUE)
     idxs <- rownames(conns)[conns[, "description"] %in% pathnames]
     for (idx in idxs) close(getConnection(as.integer(idx)))
+    options(future.tests.con = NULL)
   })
 
   ## Leave a connection open
   expr <- quote({
     pathname <- tempfile(pattern = "future.tests-")
     con <- file(pathname, open = "w")
+    ## Keep a reference to the connection. Otherwise, the garbage collector
+    ## might close it before it is detected
+    options(future.tests.con = con)
     pathname
   })
   for (onMisuse in c("warning", "error")) {
