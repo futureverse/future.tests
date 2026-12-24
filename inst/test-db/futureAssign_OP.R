@@ -21,31 +21,27 @@ make_test(title = "%<-% - errors", args = list(lazy = c(FALSE, TRUE)), tags = c(
 })
 
 
-make_test(title = "%<-% - errors and listenv", args = list(lazy = c(FALSE, TRUE)), tags = c("%<-%", "lazy", "error", "listenv"), {
-  if (!requireNamespace("listenv", quietly = TRUE)) {
-    future.tests::skip_test("Test requires the 'listenv' package")
-  }
-
-  y <- listenv::listenv()
+make_test(title = "%<-% - errors and environment", args = list(lazy = c(FALSE, TRUE)), tags = c("%<-%", "lazy", "error", "environment"), {
+  y <- new.env()
   for (ii in 1:3) {
-    y[[ii]] %<-% {
+    name <- letters[ii]
+    y[[name]] %<-% {
       if (ii %% 2 == 0) stop("Woops!")
       ii
-    }
-  } %lazy% lazy
+    } %lazy% lazy
+  }
   res <- tryCatch(as.list(y), error = identity)
   stopifnot(inherits(res, "error"))
-  
-  z <- y[c(1, 3)]
+
+  z <- mget(c("a", "c"), envir = y)
   z <- unlist(z)
   stopifnot(all(z == c(1, 3)))
-  
-  res <- tryCatch(y[[2]], error = identity)
+
+  res <- tryCatch(y[["b"]], error = identity)
   stopifnot(inherits(res, "error"))
-  res <- tryCatch(y[1:2], error = identity)
+  res <- tryCatch(mget(c("a", "b"), envir = y), error = identity)
   stopifnot(inherits(res, "error"))
 })
-
 
 
 make_test(title = "%<-% & %->%", args = list(lazy = c(FALSE, TRUE)), tags = c("%<-%", "%->%", "lazy"), {
@@ -91,15 +87,13 @@ make_test(title = "futureOf(), futures(), and infix operators", tags = c("%<-%",
   stopifnot(inherits(f, "Future"), identical(f[["label"]], "my-assigned-future"))
   stopifnot(identical(v, 42L))
 
-  ## futures() on listenv
-  if (requireNamespace("listenv", quietly = TRUE)) {
-      le <- listenv::listenv()
-      le[[1]] %<-% { 1L }
-      le[[2]] <- 2L
-      fs <- futures(le)
-      stopifnot(inherits(fs[[1]], "Future"), identical(fs[[2]], 2L))
-      stopifnot(identical(as.list(le), list(1L, 2L)))
-  }
+  ## futures() on environment
+  env <- new.env()
+  env$a %<-% { 1L }
+  env$b <- 2L
+  fs <- futures(env)
+  stopifnot(inherits(fs$a, "Future"), identical(fs$b, 2L))
+  stopifnot(identical(env$a, 1L), identical(env$b, 2L))
 
   ## %globals%
   a <- 10L

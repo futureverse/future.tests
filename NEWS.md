@@ -1,6 +1,26 @@
 # Version (development version)
 
- * ...
+## Test Updates
+
+ * All tests that involve the **listenv** package are now in a single
+   test file, and all of them are skipped if **listenv** is not
+   installed.  The other tests use lists and regular environments.
+
+ * Add tests for assigning futures to an environment where some of the
+   futures give errors, `futures()` on an environment, and `value()` on
+   an environment with argument `idxs`.
+
+ * Add tests for `%<-%` to list environments by index, by name, and with
+   multiple dimensions, and with random seeds, and for `futureOf()`,
+   `futures()`, `value()`, and `resolve()` on list environments.
+
+ * Add test asserting that a list environment can be used as a global
+   variable in a future.
+
+## Bug Fixes
+
+ * Test on future assignments with errors specified `%lazy%` on the
+   surrounding `for` loop body instead of on the future assignment.
 
 
 # Version 1.1.0 [2026-12-21]

@@ -51,18 +51,15 @@ make_test(title = "future(..., packages = 'missing-package') - backend remains u
 })
 
 
-make_test(title = "value(<listenv>, idxs)", tags = c("value", "listenv"), {
-  if (!requireNamespace("listenv", quietly = TRUE)) {
-    future.tests::skip_test("Test requires the 'listenv' package")
-  }
+make_test(title = "value(<environment>, idxs)", tags = c("value", "environment"), {
+  x <- new.env()
+  for (kk in 1:3) x[[letters[kk]]] <- future(kk * 10L)
 
-  x <- listenv::listenv()
-  for (kk in 1:3) x[[kk]] <- future(kk * 10L)
-
-  v <- value(x, idxs = 2)
+  ## Elements of an environment can only be selected by name
+  v <- value(x, idxs = "b")
   stopifnot(identical(unlist(v, use.names = FALSE), 20L))
 
-  v <- value(x, idxs = c(1, 3))
+  v <- value(x, idxs = c("a", "c"))
   stopifnot(identical(unlist(v, use.names = FALSE), c(10L, 30L)))
 })
 
