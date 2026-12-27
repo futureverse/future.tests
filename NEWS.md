@@ -53,6 +53,9 @@
  * On MS Windows, undoing environment variables could give an error, if
    a variable added by a test remained with an empty value.
 
+ * `check()` did not shut down the current future plan if there was an
+   error while running the tests.
+
 
 # Version 1.1.0 [2026-12-21]
 

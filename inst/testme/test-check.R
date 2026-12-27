@@ -79,6 +79,19 @@ out <- utils::capture.output({
 stopifnot(any(grepl("Timeout *: 42 seconds", out)))
 options(old)
 
+## The plan is shut down also when there is an error
+utils::capture.output({
+  res <- tryCatch(
+    check(plan = "future::multisession, workers = 2", index = 1L, envir = "not an environment", exit_value = FALSE),
+    error = identity
+  )
+})
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  inherits(future::plan("next"), "sequential")
+)
+
 message("*** check() ... DONE")
 
 ## --test-index

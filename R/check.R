@@ -197,6 +197,9 @@ check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL,
     on.exit(options(old_opts), add = TRUE)
   }
 
+  ## Shut down the current plan also if there is an error
+  on.exit(plan(sequential), add = TRUE)
+
   test_results <- list()
   for (pp in seq_along(test_plans)) {
     test_plan <- test_plans[[pp]]
