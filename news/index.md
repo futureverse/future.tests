@@ -1,6 +1,75 @@
 # Changelog
 
+## Version (development version)
+
+### Test Updates
+
+- All tests that involve the **listenv** package are now in a single
+  test file, and all of them are skipped if **listenv** is not
+  installed. The other tests use lists and regular environments.
+
+- Add tests for assigning futures to an environment where some of the
+  futures give errors, `futures()` on an environment, and `value()` on
+  an environment with argument `idxs`.
+
+- Add tests for `%<-%` to list environments by index, by name, and with
+  multiple dimensions, and with random seeds, and for `futureOf()`,
+  `futures()`, `value()`, and `resolve()` on list environments.
+
+- Add test asserting that a list environment can be used as a global
+  variable in a future.
+
+- Add test asserting that S4 methods of a package that is loaded, but
+  not attached, are found when an S4 object of that package is used as a
+  global variable in a future. The test is skipped if **future** (\>=
+  1.83.0-9020) is not used in the main R session and on the workers.
+
+### Bug Fixes
+
+- Test on future assignments with errors specified `%lazy%` on the
+  surrounding `for` loop body instead of on the future assignment.
+
+- Tests that require the **data.table**, **ff**, or **listenv** package
+  on the parallel workers are now skipped if that package is not
+  installed there. Previously, they only checked that the package was
+  installed in the main R session, which resulted in test errors when
+  the workers run in a different environment, e.g. in a Linux container,
+  in a virtual machine, on a remote machine, or in Wine.
+
+- Setting environment variable `R_FUTURE_TESTS_ROOT` to an empty value
+  caused the package to fail to load. An empty value is now treated as
+  if the environment variable is not set.
+
+- [`run_test()`](https://future.tests.futureverse.org/reference/run_test.md)
+  gave an error when a test argument specified via `args` or `defaults`
+  was a function.
+
+- If the state after a test could not be fully undone, then it was never
+  dropped from the internal stack of states, which affected all tests
+  run afterwards.
+
+- If an R option added by a test could not be removed, then other
+  options added by the same test might not have been removed, and
+  [`evaluate_expr()`](https://future.tests.futureverse.org/reference/evaluate_expr.md)
+  gave an error.
+
+- On MS Windows, undoing environment variables could give an error, if a
+  variable added by a test remained with an empty value.
+
+- [`check()`](https://future.tests.futureverse.org/reference/check.md)
+  did not shut down the current future plan if there was an error while
+  running the tests.
+
+- `check(plan = "plan")` called `plan` as-is, which silently ran the
+  tests with the plan already set. Now it gives an error.
+
+- [`print()`](https://rdrr.io/r/base/print.html) for `TestResult`
+  displayed the captured output as an empty string, instead of `<none>`,
+  when there was no output.
+
 ## Version 1.1.0
+
+CRAN release: 2026-12-21
 
 ### Significant Changes
 
