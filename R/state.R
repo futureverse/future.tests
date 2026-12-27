@@ -173,9 +173,13 @@ db_state <- local({
 	  ## (b) Everything else
 	  all <- union(names(Sys.getenv()), names(state$envs))
 	  left <- setdiff(all, common)
+	  ## Don't use Sys.getenv(left) here, because it returns all environment
+	  ## variables if 'left' is empty, cf.
+	  ## https://bugs.r-project.org/show_bug.cgi?id=19437
+	  envs <- Sys.getenv()
 	  stopifnot(
-	    all(is.na(Sys.getenv()[left])),
-	    all(!is.na(state$envs[left]))
+	    all(is.na(envs[left]) | !nzchar(envs[left])),
+	    all(is.na(state$envs[left]) | !nzchar(state$envs[left]))
 	  )
 	} else {
 	  stop_if_not(identical(Sys.getenv(), state$envs))

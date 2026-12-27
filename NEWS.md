@@ -50,6 +50,9 @@
    options added by the same test might not have been removed, and
    `evaluate_expr()` gave an error.
 
+ * On MS Windows, undoing environment variables could give an error, if
+   a variable added by a test remained with an empty value.
+
 
 # Version 1.1.0 [2026-12-21]
 

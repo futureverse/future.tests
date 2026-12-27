@@ -12,6 +12,15 @@ for (output in eval(formals(evaluate_expr)$output)) {
   stopifnot(inherits(res$error, "error"), is.null(res$value))
 }
 
+message("*** evaluate_expr() - undo environment variables ...")
+
+## On MS Windows, an unset environment variable might remain as an empty one
+res <- evaluate_expr(quote({ Sys.setenv(FUTURE_TESTS_DUMMY = "1") }))
+stopifnot(is.null(res$error), !nzchar(Sys.getenv("FUTURE_TESTS_DUMMY")))
+
+message("*** evaluate_expr() - undo environment variables ... DONE")
+
+
 message("*** evaluate_expr() - undo options ...")
 
 ## Not all options can be removed, e.g. 'warnPartialMatchArgs', which does
