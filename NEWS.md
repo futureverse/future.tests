@@ -39,6 +39,9 @@
    caused the package to fail to load. An empty value is now treated as
    if the environment variable is not set.
 
+ * `run_test()` gave an error when a test argument specified via `args`
+   or `defaults` was a function.
+
 
 # Version 1.1.0 [2026-12-21]
 

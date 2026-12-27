@@ -50,12 +50,15 @@ run_test <- function(test, envir = parent.frame(), local = TRUE, args = list(), 
   for (name in names(defaults)) assign(name, defaults[[name]], envir = envir)
   for (name in names(args)) assign(name, args[[name]], envir = envir)
 
+  specified <- c(names(defaults), names(args))
   arg_names <- unique(c(names(test$args), names(defaults)))
   ## Record arguments used
   if (length(arg_names) > 0L) {
-    ## Arguments are values, so ignore functions that happen to have the same
-    ## name, e.g. base::stdout(), which would otherwise be picked up
+    ## Unless specified via 'args' or 'defaults', ignore functions that happen
+    ## to have the same name as the argument, e.g. base::stdout(), which would
+    ## otherwise be picked up
     missing <- !vapply(arg_names, FUN = function(name) {
+      if (name %in% specified) return(TRUE)
       exists(name, envir = envir, inherits = TRUE) &&
         !is.function(get(name, envir = envir, inherits = TRUE))
     }, FUN.VALUE = NA)
@@ -71,7 +74,7 @@ run_test <- function(test, envir = parent.frame(), local = TRUE, args = list(), 
   ## Does the test support the test arguments?
   if (length(args) > 0 && length(test$args) > 0) {
     for (name in names(test$args)) {
-      if (!args[[name]] %in% test$args[[name]]) {
+      if (!is_supported_arg(args[[name]], test$args[[name]])) {
         return(structure(list(test = test, args = args), class = "TestResult"))
       }	
     }
@@ -98,4 +101,13 @@ run_test <- function(test, envir = parent.frame(), local = TRUE, args = list(), 
     defaults = defaults),
     res
   ), class = "TestResult")
+}
+
+
+## Is an argument value among the values declared by the test?
+## Functions need special care, because they are not supported by %in%
+is_supported_arg <- function(value, values) {
+  if (!is.function(value)) return(value %in% values)
+  if (is.function(values)) values <- list(values)
+  any(vapply(values, FUN = identical, value, FUN.VALUE = NA))
 }
