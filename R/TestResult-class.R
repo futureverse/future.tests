@@ -74,10 +74,8 @@ print.TestResult <- function(x, head = Inf, tail = head, ...) {
 
   s <- c(s, sprintf("- Captured output:"))
   output <- x$output
-  if (length(output) > 0) {
-    if (nzchar(output)) {
-      output <- unlist(strsplit(output, split = "\n", fixed = TRUE))
-    }
+  if (length(output) > 0 && nzchar(output)) {
+    output <- unlist(strsplit(output, split = "\n", fixed = TRUE))
     s <- c(s, sprintf("  %3d: %s", seq_along(output), sQuote(output)))
   } else {
     s <- c(s, "    <none>")

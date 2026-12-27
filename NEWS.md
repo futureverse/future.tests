@@ -59,6 +59,9 @@
  * `check(plan = "plan")` called `plan` as-is, which silently ran the
    tests with the plan already set. Now it gives an error.
 
+ * `print()` for `TestResult` displayed the captured output as an empty
+   string, instead of `<none>`, when there was no output.
+
 
 # Version 1.1.0 [2026-12-21]
 

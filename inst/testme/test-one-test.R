@@ -34,3 +34,16 @@ t <- make_test({ stdout }, title = "stdout argument", args = list(stdout = TRUE)
 res <- tryCatch(run_test(t), error = identity)
 stopifnot(inherits(res, "error"))
 message("Test arguments that are functions ... DONE")
+
+
+message("print() for TestResult without output ...")
+t <- make_test({ 42 }, title = "no output", register = FALSE)
+out <- utils::capture.output(print(run_test(t)))
+idx <- grep("- Captured output:", out, fixed = TRUE)
+stopifnot(length(idx) == 1L, identical(out[idx + 1L], "    <none>"))
+
+t <- make_test({ cat("a\nb\n") }, title = "some output", register = FALSE)
+out <- utils::capture.output(print(run_test(t)))
+idx <- grep("- Captured output:", out, fixed = TRUE)
+stopifnot(grepl("1: .*a", out[idx + 1L]), grepl("2: .*b", out[idx + 2L]))
+message("print() for TestResult without output ... DONE")
