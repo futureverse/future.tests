@@ -37,7 +37,6 @@ importFrom(crayon,
   yellow
 )
 importFrom(future,
-  availableCores,
   plan,
   resetWorkers,
   sequential
@@ -46,6 +45,7 @@ importFrom(grDevices,
   dev.list,
   dev.off
 )
+importFrom(parallelly,availableCores)
 importFrom(prettyunits,
   pretty_dt,
   pretty_sec

@@ -1,5 +1,5 @@
 ## covr: skip=all
-#' @importFrom future availableCores
+#' @importFrom parallelly availableCores
 .onLoad <- function(libname, pkgname) {
   ## Don't override option 'future.tests.debug', if already set
   debug <- getOption("future.tests.debug")

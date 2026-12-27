@@ -62,7 +62,8 @@
 #'
 #' @importFrom cli rule
 #' @importFrom sessioninfo session_info
-#' @importFrom future availableCores plan
+#' @importFrom future plan
+#' @importFrom parallelly availableCores
 #' @export
 check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL, settings = TRUE, session_info = FALSE, envir = parent.frame(), local = TRUE, debug = FALSE, exit_value = !interactive(), .args = commandArgs()) {
   pkg <- "future"

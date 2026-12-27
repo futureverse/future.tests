@@ -35,7 +35,7 @@ stopifnot(identical(getOption("future.tests.debug"), FALSE))
 ## Option 'mc.cores' is set to at most two cores, if not set
 options(mc.cores = NULL)
 .onLoad("future.tests", "future.tests")
-stopifnot(identical(getOption("mc.cores"), min(2L, future::availableCores())))
+stopifnot(identical(getOption("mc.cores"), min(2L, parallelly::availableCores())))
 
 ## Command-line option --cores=<n> overrides option 'mc.cores'
 options(mc.cores = 3L, future.tests.cmdargs = c("--cores=1"))

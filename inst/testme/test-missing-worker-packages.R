@@ -6,7 +6,7 @@ message("*** Skip tests when packages are missing on workers ...")
 ## Emulate workers running in another environment, e.g. in a container, in a
 ## virtual machine, or on a remote machine, by using a worker that no longer
 ## finds packages installed in the package library of the main R session
-cl <- makeClusterPSOCK(1L)
+cl <- parallelly::makeClusterPSOCK(1L)
 
 ## Packages needed by the worker itself must be attached before the package
 ## library is changed

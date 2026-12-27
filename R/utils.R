@@ -100,6 +100,7 @@ hpaste <- function(..., sep = "", collapse = ", ", lastCollapse = NULL, maxHead 
 } # hpaste()
 
 
+#' @importFrom parallelly availableCores
 parseCmdArgs <- function(cmdargs = getOption("future.tests.cmdargs", commandArgs())) {
   args <- list()
 
