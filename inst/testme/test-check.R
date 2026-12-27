@@ -99,6 +99,21 @@ utils::capture.output({
 print(res)
 stopifnot(inherits(res, "error"))
 
+## Tests on preserving R options can be run more than once per R session
+## https://github.com/futureverse/future.tests/issues/26
+for (kk in 1:2) {
+  utils::capture.output({
+    results <- check(plan = "sequential", tags = "options", exit_value = FALSE)
+  })
+  errors <- lapply(results[[1]], FUN = function(steps) {
+    lapply(steps, FUN = function(step) step[["error"]])
+  })
+  errors <- unlist(errors, recursive = FALSE)
+  errors <- errors[!vapply(errors, FUN = is.null, FUN.VALUE = NA)]
+  print(errors)
+  stopifnot(length(results[[1]]) >= 1L, length(errors) == 0L)
+}
+
 message("*** check() ... DONE")
 
 ## --test-index
