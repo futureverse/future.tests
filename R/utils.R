@@ -22,7 +22,7 @@ is_covr <- function() "covr" %in% loadedNamespaces()
 
 stop_if_not <- function(...) {
   res <- list(...)
-  for (ii in 1L:length(res)) {
+  for (ii in seq_along(res)) {
     res_ii <- .subset2(res, ii)
     if (length(res_ii) != 1L || is.na(res_ii) || !res_ii) {
         mc <- match.call()

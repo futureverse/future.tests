@@ -128,6 +128,7 @@ stopifnot(all(hpaste(x, collapse = NULL) == x))
 stopifnot(identical(hpaste(character(0)), character(0)))
 
 message("- stop_if_not()")
+stop_if_not()
 stop_if_not(TRUE)
 stop_if_not(inherits(tryCatch(stop_if_not(FALSE), error = identity), "error"))
 
