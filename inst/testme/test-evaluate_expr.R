@@ -12,4 +12,20 @@ for (output in eval(formals(evaluate_expr)$output)) {
   stopifnot(inherits(res$error, "error"), is.null(res$value))
 }
 
+message("*** evaluate_expr() - undo options ...")
+
+## Not all options can be removed, e.g. 'warnPartialMatchArgs', which does
+## not exist in a fresh R session in some versions of R
+res <- evaluate_expr(quote({
+  options(aaa.dummy = 1, warnPartialMatchArgs = FALSE, zzz.dummy = 1)
+}))
+stopifnot(
+  is.null(res$error),
+  is.null(getOption("aaa.dummy")),
+  is.null(getOption("zzz.dummy"))
+)
+
+message("*** evaluate_expr() - undo options ... DONE")
+
+
 message("*** evaluate_expr() ... DONE")

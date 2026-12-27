@@ -46,6 +46,10 @@
    never dropped from the internal stack of states, which affected all
    tests run afterwards.
 
+ * If an R option added by a test could not be removed, then other
+   options added by the same test might not have been removed, and
+   `evaluate_expr()` gave an error.
+
 
 # Version 1.1.0 [2026-12-21]
 

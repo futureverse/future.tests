@@ -102,20 +102,21 @@ db_state <- local({
 
 	added <- setdiff(added, skip)
 	if (length(added) > 0) {
-	  opts <- vector("list", length = length(added))
-	  names(opts) <- added
 	  if (debug) {
 	    mdebug("Removing newly added options: %s",
-		   paste(sQuote(names(opts)), collapse = ", "))
-  #          mstr(opts)
+		   paste(sQuote(added), collapse = ", "))
 	  }
 
 	  ## Remove options
 	  ## WORKAROUND: Not all options can be removed, e.g. option
 	  ## 'warnPartialMatchArgs' does not exists in a fresh R session,
 	  ## but cannot be removed; it can only be set to FALSE or TRUE.
-	  ## Because of this, we need to use tryCatch().
-	  tryCatch(options(opts), error = identity)
+	  ## Because of this, we need to use tryCatch(), and remove them
+	  ## one by one.
+	  for (name in added) {
+	    opts <- structure(list(NULL), names = name)
+	    tryCatch(options(opts), error = identity)
+	  }
 	}
 
 	## Reset to originally, recorded options

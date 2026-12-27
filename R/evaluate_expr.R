@@ -63,8 +63,15 @@ evaluate_expr <- function(expr, envir = parent.frame(), local = TRUE, output = c
       skip <- c(skip, grep("^datatable[.]", added, value = TRUE))
 
       added <- setdiff(added, skip)
-      opts <- structure(vector("list", length = length(added)), names = added)
-      options(opts)
+
+      ## WORKAROUND: Not all options can be removed, e.g. option
+      ## 'warnPartialMatchArgs' cannot be removed once set. Because of this,
+      ## remove them one by one, and ignore those that cannot be removed
+      for (name in added) {
+        opts <- structure(list(NULL), names = name)
+        tryCatch(options(opts), error = identity)
+      }
+      skip <- c(skip, intersect(added, names(options())))
 
       ## (b) Add back removed options
       removed <- setdiff(names(old$options), names(options()))
