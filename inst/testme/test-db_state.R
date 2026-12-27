@@ -76,3 +76,34 @@ stopifnot(
 )
 
 message("*** db_state() ... DONE")
+
+## The future plan can be undone also when it was set by R_FUTURE_PLAN.
+## This has to be tested in a fresh R session, where the plan is not yet
+## initiated, and with a test that launches a future, which initiates it
+## https://github.com/futureverse/future.tests/issues/16
+message("*** db_state() - with R_FUTURE_PLAN ...")
+script <- tempfile(fileext = ".R")
+writeLines(c(
+  sprintf(".libPaths(%s)", paste(deparse(.libPaths()), collapse = " ")),
+  "t <- future.tests::make_test({ future::value(future::future(42)) }, title = 'dummy', register = FALSE)",
+  "res <- future.tests::run_tests(list(t))",
+  "stopifnot(",
+  "  identical(res[[1]]$value, 42),",
+  "  inherits(future::plan('next'), Sys.getenv('R_FUTURE_PLAN'))",
+  ")"
+), con = script)
+rscript <- file.path(R.home("bin"), "Rscript")
+oplan_env <- Sys.getenv("R_FUTURE_PLAN", NA_character_)
+for (strategy in c("sequential", "multisession")) {
+  message("- R_FUTURE_PLAN=", strategy)
+  Sys.setenv(R_FUTURE_PLAN = strategy)
+  status <- system2(rscript, args = shQuote(script))
+  stopifnot(status == 0L)
+}
+if (is.na(oplan_env)) {
+  Sys.unsetenv("R_FUTURE_PLAN")
+} else {
+  Sys.setenv(R_FUTURE_PLAN = oplan_env)
+}
+file.remove(script)
+message("*** db_state() - with R_FUTURE_PLAN ... DONE")
