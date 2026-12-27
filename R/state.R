@@ -64,6 +64,11 @@ db_state <- local({
       old_depth <- length(stack)
       state <- stack[[1L]]
       if (debug) str(state)
+
+      ## Drop the state from the stack before undoing it, so that the stack
+      ## is correct also if one of the undo steps below fails
+      stack <<- stack[-1L]
+      stop_if_not(length(stack) == old_depth - 1L)
       
       ## - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
       ## Undo graphics devices
@@ -219,10 +224,6 @@ db_state <- local({
       }
 
 #      message("*** ", state$title, " ... DONE")
-
-      ## Drop old state
-      stack <<- stack[-1L]
-      stop_if_not(length(stack) == old_depth - 1L)
     }
     
     if (debug) {

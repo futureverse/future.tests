@@ -56,4 +56,23 @@ stopifnot(
   identical(names(options()), names(opts))
 )
 
+## The state is popped also when it cannot be fully undone. Here, an active
+## binding that changes value each time it is read cannot be restored
+envir <- new.env()
+makeActiveBinding("x", local({
+  count <- 0L
+  function(value) {
+    count <<- count + 1L
+    count
+  }
+}), env = envir)
+db_state("push", title = "cannot be undone", envir = envir)
+stopifnot(length(db_state("list")) == 2L)
+res <- tryCatch(db_state("pop"), error = identity)
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  length(db_state("list")) == 1L
+)
+
 message("*** db_state() ... DONE")

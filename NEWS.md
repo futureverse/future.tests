@@ -42,6 +42,10 @@
  * `run_test()` gave an error when a test argument specified via `args`
    or `defaults` was a function.
 
+ * If the state after a test could not be fully undone, then it was
+   never dropped from the internal stack of states, which affected all
+   tests run afterwards.
+
 
 # Version 1.1.0 [2026-12-21]
 
