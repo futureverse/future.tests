@@ -125,7 +125,8 @@ check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL,
     for (value in plan) {
       ## Use as-is if it is R code that calls plan(), otherwise wrap it
       expr <- tryCatch(parse(text = value), error = function(e) NULL)
-      if (!"plan" %in% all.names(expr)) {
+      is_symbol <- (length(expr) == 1L && is.symbol(expr[[1]]))
+      if (is_symbol || !"plan" %in% all.names(expr)) {
         expr <- parse(text = sprintf("plan(%s)", value))
       }
       add_test_plan(expr, substitute = FALSE)

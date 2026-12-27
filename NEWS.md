@@ -56,6 +56,9 @@
  * `check()` did not shut down the current future plan if there was an
    error while running the tests.
 
+ * `check(plan = "plan")` called `plan` as-is, which silently ran the
+   tests with the plan already set. Now it gives an error.
+
 
 # Version 1.1.0 [2026-12-21]
 

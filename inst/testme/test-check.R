@@ -92,6 +92,13 @@ stopifnot(
   inherits(future::plan("next"), "sequential")
 )
 
+## Plan 'plan' is not a valid plan
+utils::capture.output({
+  res <- tryCatch(check(plan = "plan", index = 1L, exit_value = FALSE), error = identity)
+})
+print(res)
+stopifnot(inherits(res, "error"))
+
 message("*** check() ... DONE")
 
 ## --test-index
