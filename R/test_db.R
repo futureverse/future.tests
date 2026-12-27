@@ -68,6 +68,8 @@ register_test <- function(test) {
 #' @importFrom utils file_test
 #' @export
 load_tests <- function(path = ".", recursive = TRUE, pattern = "[.]R$", root = getOption("future.tests.root", Sys.getenv("R_FUTURE_TESTS_ROOT", system.file("test-db", package = "future.tests", mustWork = TRUE)))) {
+  ## An empty value, e.g. R_FUTURE_TESTS_ROOT="", is the same as not set
+  if (!nzchar(root)) root <- tests_root()
   stop_if_not(file_test("-d", root))
   
   path <- file.path(root, path)

@@ -19,6 +19,20 @@ df_tests <- do.call(rbind, tests_c)
 print(df_tests)
 
 
+message("load_tests() with an empty R_FUTURE_TESTS_ROOT ...")
+old_root <- Sys.getenv("R_FUTURE_TESTS_ROOT", NA_character_)
+old_opts <- options(future.tests.root = NULL)
+Sys.setenv(R_FUTURE_TESTS_ROOT = "")
+stopifnot(length(load_tests()) == length(tests))
+if (is.na(old_root)) {
+  Sys.unsetenv("R_FUTURE_TESTS_ROOT")
+} else {
+  Sys.setenv(R_FUTURE_TESTS_ROOT = old_root)
+}
+options(old_opts)
+message("load_tests() with an empty R_FUTURE_TESTS_ROOT ... DONE")
+
+
 message("subset_tests(args, defaults) ...")
 t_lazy <- make_test(1, title = "lazy = FALSE only", args = list(lazy = FALSE), register = FALSE)
 t_none <- make_test(1, title = "no args", register = FALSE)

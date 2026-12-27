@@ -35,6 +35,10 @@
    the workers run in a different environment, e.g. in a Linux
    container, in a virtual machine, on a remote machine, or in Wine.
 
+ * Setting environment variable `R_FUTURE_TESTS_ROOT` to an empty value
+   caused the package to fail to load. An empty value is now treated as
+   if the environment variable is not set.
+
 
 # Version 1.1.0 [2026-12-21]
 
