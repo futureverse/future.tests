@@ -257,3 +257,34 @@ make_test(title = "future() - changes to existing options, environment variables
     identical(after$workdir, before$workdir)
   )
 })
+
+
+make_test(title = "future() - a future that fails to launch signals a FutureError by value(), not by future()", args = list(lazy = c(FALSE, TRUE)), tags = c("future", "value", "resolved", "error", "launch", "lazy", "devel"), {
+  if (packageVersion("future") < "1.83.0-9068") {
+    future.tests::skip_test("Test requires future (>= 1.83.0-9068)")
+  }
+
+  f <- future(42, packages = "non.existing.pkg", label = "my-label", lazy = lazy)
+  stopifnot(inherits(f, "Future"))
+
+  ## A future that failed to launch is resolved
+  f <- resolve(f)
+  stopifnot(isTRUE(resolved(f)))
+
+  ## The same type of error is signaled each time, and it specifies which
+  ## future failed and why
+  for (kk in 1:2) {
+    for (collect in list(result, value)) {
+      e <- tryCatch(collect(f), error = identity)
+      print(e)
+      stopifnot(
+        inherits(e, "FutureError"),
+        grepl("non.existing.pkg", conditionMessage(e), fixed = TRUE),
+        grepl("my-label", conditionMessage(e), fixed = TRUE)
+      )
+    }
+  }
+
+  ## The backend is still functional
+  stopifnot(identical(value(future(42)), 42))
+})

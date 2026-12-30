@@ -21,6 +21,10 @@
    not attached, are found when an S4 object of that package is used as
    a global variable in a future.
 
+ * Add test asserting that the error from a future that fails to launch,
+   e.g. because a package is not installed, is signaled by `result()`
+   and `value()`, and not by `future()`, `resolve()`, or `resolved()`.
+
 ## Bug Fixes
 
  * Test on future assignments with errors specified `%lazy%` on the
