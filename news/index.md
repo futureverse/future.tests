@@ -21,8 +21,11 @@
 
 - Add test asserting that S4 methods of a package that is loaded, but
   not attached, are found when an S4 object of that package is used as a
-  global variable in a future. The test is skipped if **future** (\>=
-  1.83.0-9020) is not used in the main R session and on the workers.
+  global variable in a future.
+
+- Add test asserting that the error from a future that fails to launch,
+  e.g. because a package is not installed, is signaled by `result()` and
+  `value()`, and not by `future()`, `resolve()`, or `resolved()`.
 
 ### Bug Fixes
 

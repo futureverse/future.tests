@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.tests</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9011</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9015</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,8 @@
 <li><p>Add tests for assigning futures to an environment where some of the futures give errors, <code>futures()</code> on an environment, and <code>value()</code> on an environment with argument <code>idxs</code>.</p></li>
 <li><p>Add tests for <code>%&lt;-%</code> to list environments by index, by name, and with multiple dimensions, and with random seeds, and for <code>futureOf()</code>, <code>futures()</code>, <code>value()</code>, and <code>resolve()</code> on list environments.</p></li>
 <li><p>Add test asserting that a list environment can be used as a global variable in a future.</p></li>
-<li><p>Add test asserting that S4 methods of a package that is loaded, but not attached, are found when an S4 object of that package is used as a global variable in a future. The test is skipped if <strong>future</strong> (&gt;= 1.83.0-9020) is not used in the main R session and on the workers.</p></li>
+<li><p>Add test asserting that S4 methods of a package that is loaded, but not attached, are found when an S4 object of that package is used as a global variable in a future.</p></li>
+<li><p>Add test asserting that the error from a future that fails to launch, e.g. because a package is not installed, is signaled by <code>result()</code> and <code>value()</code>, and not by <code>future()</code>, <code>resolve()</code>, or <code>resolved()</code>.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
