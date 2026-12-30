@@ -1,3 +1,5 @@
+#' @tags detritus-files
+
 db_state <- future.tests:::db_state
 options(future.tests.debug = TRUE)
 
