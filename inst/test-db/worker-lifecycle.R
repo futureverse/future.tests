@@ -265,7 +265,7 @@ make_test(title = "future() - changes to existing options, environment variables
 })
 
 
-make_test(title = "future() - a future that fails to launch signals a FutureError by value(), not by future()", args = list(lazy = c(FALSE, TRUE)), tags = c("future", "value", "resolved", "error", "launch", "lazy", "devel"), {
+make_test(title = "future() - a future that fails to launch signals a FutureLaunchError by value(), not by future()", args = list(lazy = c(FALSE, TRUE)), tags = c("future", "value", "resolved", "error", "launch", "lazy", "devel"), {
   if (packageVersion("future") < "1.83.0-9068") {
     future.tests::skip_test("Test requires future (>= 1.83.0-9068)")
   }
@@ -277,6 +277,13 @@ make_test(title = "future() - a future that fails to launch signals a FutureErro
   f <- resolve(f)
   stopifnot(isTRUE(resolved(f)))
 
+  ## Older versions of 'future.batchtools' signal a BatchtoolsFutureError
+  ## that is not a FutureLaunchError
+  error_class <- "FutureLaunchError"
+  if (inherits(f, "BatchtoolsFuture") && packageVersion("future.batchtools") < "0.32.0-9022") {
+    error_class <- "FutureError"
+  }
+
   ## The same type of error is signaled each time, and it specifies which
   ## future failed and why
   for (kk in 1:2) {
@@ -284,7 +291,7 @@ make_test(title = "future() - a future that fails to launch signals a FutureErro
       e <- tryCatch(collect(f), error = identity)
       print(e)
       stopifnot(
-        inherits(e, "FutureError"),
+        inherits(e, error_class),
         grepl("non.existing.pkg", conditionMessage(e), fixed = TRUE),
         grepl("my-label", conditionMessage(e), fixed = TRUE)
       )
