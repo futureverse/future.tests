@@ -2,6 +2,11 @@
 
 ## Version (development version)
 
+### Performance
+
+- Loading the package is now much faster, because a test is compared in
+  full only with registered tests that have the same title.
+
 ### Test Updates
 
 - All tests that involve the **listenv** package are now in a single
@@ -28,6 +33,17 @@
   `value()`, and not by `future()`, `resolve()`, or `resolved()`.
 
 ### Bug Fixes
+
+- [`check()`](https://future.tests.futureverse.org/reference/check.md)
+  silently ignored misspelled command-line options, e.g.
+  `--test-tag=rng`, which made it run other tests than requested. Now an
+  unknown `--test*` option gives an error.
+
+- The test on a worker that terminates failed on MS Windows, including R
+  running in Wine, because the worker was never terminated; there,
+  [`tools::SIGKILL`](https://rdrr.io/r/tools/pskill.html) is `NA`. The
+  test now uses [`tools::SIGTERM`](https://rdrr.io/r/tools/pskill.html)
+  on MS Windows.
 
 - Test on future assignments with errors specified `%lazy%` on the
   surrounding `for` loop body instead of on the future assignment.

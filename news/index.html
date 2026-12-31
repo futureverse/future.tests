@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.tests</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9015</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9020</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,6 +77,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
 <div class="section level3">
+<h3 id="performance-development-version">Performance<a class="anchor" aria-label="anchor" href="#performance-development-version"></a></h3>
+<ul><li>Loading the package is now much faster, because a test is compared in full only with registered tests that have the same title.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="test-updates-development-version">Test Updates<a class="anchor" aria-label="anchor" href="#test-updates-development-version"></a></h3>
 <ul><li><p>All tests that involve the <strong>listenv</strong> package are now in a single test file, and all of them are skipped if <strong>listenv</strong> is not installed. The other tests use lists and regular environments.</p></li>
 <li><p>Add tests for assigning futures to an environment where some of the futures give errors, <code>futures()</code> on an environment, and <code>value()</code> on an environment with argument <code>idxs</code>.</p></li>
@@ -87,7 +91,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>Test on future assignments with errors specified <code>%lazy%</code> on the surrounding <code>for</code> loop body instead of on the future assignment.</p></li>
+<ul><li><p><code><a href="../reference/check.html">check()</a></code> silently ignored misspelled command-line options, e.g. <code>--test-tag=rng</code>, which made it run other tests than requested. Now an unknown <code>--test*</code> option gives an error.</p></li>
+<li><p>The test on a worker that terminates failed on MS Windows, including R running in Wine, because the worker was never terminated; there, <code><a href="https://rdrr.io/r/tools/pskill.html" class="external-link">tools::SIGKILL</a></code> is <code>NA</code>. The test now uses <code><a href="https://rdrr.io/r/tools/pskill.html" class="external-link">tools::SIGTERM</a></code> on MS Windows.</p></li>
+<li><p>Test on future assignments with errors specified <code>%lazy%</code> on the surrounding <code>for</code> loop body instead of on the future assignment.</p></li>
 <li><p>Tests that require the <strong>data.table</strong>, <strong>ff</strong>, or <strong>listenv</strong> package on the parallel workers are now skipped if that package is not installed there. Previously, they only checked that the package was installed in the main R session, which resulted in test errors when the workers run in a different environment, e.g. in a Linux container, in a virtual machine, on a remote machine, or in Wine.</p></li>
 <li><p>Setting environment variable <code>R_FUTURE_TESTS_ROOT</code> to an empty value caused the package to fail to load. An empty value is now treated as if the environment variable is not set.</p></li>
 <li><p><code><a href="../reference/run_test.html">run_test()</a></code> gave an error when a test argument specified via <code>args</code> or <code>defaults</code> was a function.</p></li>
