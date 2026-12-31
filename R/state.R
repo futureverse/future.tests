@@ -176,6 +176,8 @@ db_state <- local({
 	  ## Don't use Sys.getenv(left) here, because it returns all environment
 	  ## variables if 'left' is empty, cf.
 	  ## https://bugs.r-project.org/show_bug.cgi?id=19437
+	  ## This was fixed in R 4.6.2 patched, but we keep the workaround for
+	  ## older versions of R.
 	  envs <- Sys.getenv()
 	  stopifnot(
 	    all(is.na(envs[left]) | !nzchar(envs[left])),
