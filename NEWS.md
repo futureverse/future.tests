@@ -27,6 +27,11 @@
 
 ## Bug Fixes
 
+ * The test on a worker that terminates failed on MS Windows, including
+   R running in Wine, because the worker was never terminated; there,
+   `tools::SIGKILL` is `NA`. The test now uses `tools::SIGTERM` on MS
+   Windows.
+
  * Test on future assignments with errors specified `%lazy%` on the
    surrounding `for` loop body instead of on the future assignment.
 

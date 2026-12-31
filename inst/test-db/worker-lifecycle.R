@@ -176,7 +176,13 @@ make_test(title = "future() - a worker that terminates signals a FutureError and
   ## A future whose worker terminates abruptly
   f <- NULL
   v <- tryCatch({
-    f <- future({ tools::pskill(Sys.getpid(), signal = tools::SIGKILL); 42L })
+    f <- future({
+      ## On MS Windows, there is no SIGKILL, i.e. tools::SIGKILL is NA and
+      ## pskill() would be a no-op.  There, SIGTERM terminates the process
+      signal <- if (.Platform[["OS.type"]] == "windows") tools::SIGTERM else tools::SIGKILL
+      tools::pskill(Sys.getpid(), signal = signal)
+      42L
+    })
     value(f)
   }, error = identity)
   print(v)
