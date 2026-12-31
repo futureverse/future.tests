@@ -1,5 +1,10 @@
 # Version (development version)
 
+## Performance
+
+ * Loading the package is now much faster, because a test is compared in
+   full only with registered tests that have the same title.
+
 ## Test Updates
 
  * All tests that involve the **listenv** package are now in a single

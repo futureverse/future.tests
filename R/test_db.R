@@ -23,6 +23,8 @@ test_db <- local({
       ## Already registered?
       skip <- FALSE
       for (kk in seq_along(db)) {
+        ## Comparing titles is cheap, comparing complete tests is not
+        if (!identical(test$title, db[[kk]]$title)) next
         skip <- isTRUE(all.equal(test, db[[kk]]))
         if (skip) break
       }

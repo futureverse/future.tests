@@ -59,3 +59,16 @@ for (lazy in t$args$lazy) {
   stopifnot(!inherits(res$error, "error"))
 }
 message("Tests only use the arguments they declare ... DONE")
+
+
+message("register_test() skips tests that are already registered ...")
+n <- length(load_tests())
+t1 <- make_test(1, title = "a test registered twice", register = FALSE)
+register_test(t1)
+register_test(t1)
+stopifnot(length(load_tests()) == n + 1L)
+## A different test with the same title is registered
+t2 <- make_test(2, title = "a test registered twice", register = FALSE)
+register_test(t2)
+stopifnot(length(load_tests()) == n + 2L)
+message("register_test() skips tests that are already registered ... DONE")
