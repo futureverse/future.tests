@@ -32,6 +32,10 @@
 
 ## Bug Fixes
 
+ * `check()` silently ignored misspelled command-line options, e.g.
+   `--test-tag=rng`, which made it run other tests than requested. Now
+   an unknown `--test*` option gives an error.
+
  * The test on a worker that terminates failed on MS Windows, including
    R running in Wine, because the worker was never terminated; there,
    `tools::SIGKILL` is `NA`. The test now uses `tools::SIGTERM` on MS

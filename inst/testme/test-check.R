@@ -121,3 +121,17 @@ stopifnot(identical(future.tests:::parse_index("42"), 42L))
 stopifnot(identical(future.tests:::parse_index("2:5,7"), c(2L, 3L, 4L, 5L, 7L)))
 results <- check(.args = c("--test-index=1:2,4", "--test-plan=sequential"), exit_value = FALSE)
 stopifnot(length(results[[1]]) == 3L)
+
+
+message("*** check() - unknown --test-* options ...")
+for (arg in c("--test-tag=rng", "--test-indx=1", "--test-timeout")) {
+  res <- tryCatch({
+    check(.args = c("--test-plan=sequential", "--test-index=1", arg), exit_value = FALSE)
+  }, error = identity)
+  print(res)
+  stopifnot(inherits(res, "error"), grepl(arg, conditionMessage(res), fixed = TRUE))
+}
+## Other command-line options, e.g. those of R itself, are ignored
+results <- check(.args = c("--no-echo", "--args", "--cores=2", "--test-plan=sequential", "--test-index=1"), exit_value = FALSE)
+stopifnot(length(results) == 1L)
+message("*** check() - unknown --test-* options ... DONE")

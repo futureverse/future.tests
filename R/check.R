@@ -117,6 +117,9 @@ check <- function(plan = NULL, tags = character(), index = NULL, timeout = NULL,
       session_info <- TRUE
     } else if (grepl("^--debug$", arg)) {
       debug <- TRUE
+    } else if (grepl("^--test", arg)) {
+      ## A misspelled option would otherwise be silently ignored
+      stop(sprintf("Unknown command-line option: %s. See --help for available options", sQuote(arg)))
     }
   }
 
