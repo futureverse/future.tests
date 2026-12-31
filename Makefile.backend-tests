@@ -27,9 +27,9 @@ backend_results/all: \
   backend_results/future.wine,wine_multisession.out
 
 backend_results/summary:
-	cd backend_results; \
+	@cd backend_results; \
 	grep -E "^(Duration|Results):" *.out | sed -E 's/.out://' | sed -E 's/(Duration: |.*Results: )/\t/' | sed 'N;s/\n/\t/' | sed 's/ | /\t/' | sed 's/\t\t/\t/' | sed 's/ ✔//g' > summary.tsv
-	column -t -s $$'\t' $@.tsv
+	@column -t -s $$'\t' $@.tsv
 
 test-all: backend_results/all
 	$(MAKE) backend_results/summary
